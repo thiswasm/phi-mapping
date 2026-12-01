@@ -465,17 +465,6 @@ select {
         </div>
 
 
-        <label class="checkbox-control">
-
-            <input
-                id="linksToggle"
-                type="checkbox"
-            >
-
-            Show organisational hierarchy
-
-        </label>
-
     </div>
 
 </section>
@@ -1205,18 +1194,6 @@ function createControls() {
         });
 
 
-    d3.select("#linksToggle")
-
-        .on("change", function() {
-
-
-            state.showLinks =
-                this.checked;
-
-
-            updateChart();
-
-        });
 
 }
 
@@ -1245,12 +1222,6 @@ function updateControls() {
         );
 
 
-    d3.select("#linksToggle")
-
-        .property(
-            "checked",
-            state.showLinks
-        );
 
 }
 
