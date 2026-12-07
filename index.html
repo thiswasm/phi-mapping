@@ -279,7 +279,7 @@ select:focus-visible {
 .bubble {
     cursor: pointer;
     stroke: white;
-    stroke-width: 2px;
+    stroke-width: 1px;
     opacity: 0.88;
 }
 
@@ -299,11 +299,12 @@ select:focus-visible {
     font-size: 11px;
     font-weight: 700;
     text-anchor: middle;
+    dominant-baseline: middle;
     pointer-events: none;
 
     paint-order: stroke;
     stroke: white;
-    stroke-width: 4px;
+    stroke-width: 1px;
     stroke-linejoin: round;
 }
 
@@ -1900,17 +1901,22 @@ function updateLabels(duration) {
         .text(d => d.organisation)
         .transition()
         .duration(duration)
-        .attr(
-            "x",
-            d => xScale(d[state.x])
-        )
-        .attr(
-            "y",
-            d =>
-                yScale(d[state.y]) -
-                bubbleRadius(d) -
-                7
-        );
+.attr(
+    "x",
+    d => xScale(d[state.x])
+)
+.attr(
+    "y",
+    d => yScale(d[state.y])
+)
+.attr(
+    "text-anchor",
+    "middle"
+)
+.attr(
+    "dominant-baseline",
+    "middle"
+);
 
 }
 
