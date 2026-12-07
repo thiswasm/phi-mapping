@@ -44,7 +44,27 @@ body {
     color: var(--text);
     background: var(--background);
 }
+/* ==========================================
+   PERMANENT DRAFT BANNER
+========================================== */
 
+.draft-banner {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    width: 100%;
+    padding: 12px 20px;
+
+    background: #fff2cc;
+    color: #212b32;
+
+    border-bottom: 3px solid #d4a017;
+
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+}
 /* =====================================================
    HEADER
 ===================================================== */
@@ -132,7 +152,7 @@ select:focus-visible {
 
 .graphic-column {
     position: sticky;
-    top: 12px;
+    top: 60px;
     align-self: start;
 }
 
@@ -413,7 +433,9 @@ select:focus-visible {
 </head>
 
 <body>
-
+<div class="draft-banner" role="note">
+    Please note, this is draft and not for circulation.
+</div>
 <!-- =====================================================
      HEADER
 ===================================================== -->
