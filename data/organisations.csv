@@ -1,20 +1,20 @@
-ID,Parent,Organisation_name,Type,Geography,Size,PHI_Capacity,Capability,PH_Specialised,PH_Intelligence_Specialised,Autonomy,Innovation,Source_quantity,Output_quantity
-1,9,Local Authority,Government,Local," 2,000 ",3,30,10,10,30,20,100,
-2,3,Health Protection Team,Government,Subregional, 100 ,2,10,100,20,30,10,100,
-3,5,UKHSA,Government,National," 2,000 ",70,90,100,40,20,80,20,
-4,NA,HMG,Government,National," 500,000 ",10,10,3,1,100,10,,
-5,4,DHSC,Government,National," 3,500 ",20,85,30,8,0,70,,
-6,5,OHID,Government,National, 750 ,20,70,100,14,10,60,,
-7,6,OHID Regions,Government,Regional, 300 ,2,10,100,5,12,10,,
-8,4,ONS,Government,National," 5,500 ",10,90,5,5,0,80,,
-9,4,Mayor's offices,Government,Subregional," 2,000 ",2,10,7,4,20,10,,
-10,5,NHSE,NHS,National," 2,000,000 ",20,20,20,4,20,20,,
-11,12,NHS Trust,NHS,Local," 7,500 ",3,10,10,2,30,10,,
-12,10,ICB,NHS,Subregional, 500 ,2,8,10,3,40,10,,
-13,12,GPs,NHS,Local, 10 ,0,0,5,0,70,0,,
-14,11,Hospitals,NHS,Local," 5,000 ",1,10,3,0,50,5,,
-16,NA,University health department,Academic,Local, 100 ,15,80,5,5,100,90,,
-17,NA,Health charities,Charity,National, 500 ,10,60,30,5,100,40,,
-18,NA,Health think tanks,Other,National, 100 ,10,60,30,10,100,50,,
-19,4,MHCLG,Government,National," 5,000 ",4,30,5,1,0,0,,
-20,5,LKIS Regions,Government,Regional, 10 ,30,70,100,100,50,30,,
+Organisation_name,ID,Type,Geography,Size,PHI_Capacity,Capability,PH_Specialised,PH_Intelligence_Specialised,Autonomy,Innovation,Source_quantity,Output_quantity
+Local Authority,1,Government,Local," 2,000 ",3,26,9,8,26,16,96,83
+Health Protection Team,2,Government,Subregional, 100 ,2,9,99,20,29,13,97,23
+UKHSA,3,Government,National," 2,000 ",73,86,96,43,24,77,16,72
+HMG,4,Government,National," 500,000 ",12,9,3,1,93,13,8,63
+DHSC,5,Government,National," 3,500 ",22,89,28,8,1,70,43,60
+OHID,6,Government,National, 750 ,17,67,96,14,14,57,43,59
+OHID Regions,7,Government,Regional, 300 ,2,9,97,7,12,6,48,64
+ONS,8,Government,National," 5,500 ",9,88,1,4,1,79,83,92
+Mayor's offices,9,Government,Subregional," 2,000 ",2,14,7,4,21,7,22,10
+NHSE,10,NHS,National," 10,000 ",17,21,21,4,23,17,19,21
+NHS Trust,11,NHS,Local," 7,500 ",3,8,7,2,34,14,40,20
+ICB,12,NHS,Subregional, 500 ,2,8,11,3,37,7,27,29
+GPs,13,NHS,Local, 10 ,1,1,2,1,68,1,64,1
+Hospitals,14,NHS,Local," 5,000 ",1,11,3,1,51,6,34,10
+University health department,16,Academic,Local, 100 ,15,79,4,2,94,94,6,61
+Health charities,17,Charity,National, 500 ,7,57,33,1,94,38,21,18
+Health think tanks,18,Other,National, 100 ,8,61,33,8,97,53,11,31
+MHCLG,19,Government,National," 5,000 ",4,29,2,1,1,1,29,39
+LKIS Regions,20,Government,Regional, 10 ,30,66,99,99,47,31,17,80
