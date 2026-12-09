@@ -124,7 +124,9 @@ select {
     font: inherit;
 }
 
-select:focus-visible {
+select:focus-visible,
+button:focus-visible,
+input:focus-visible {
     outline: 3px solid var(--focus);
     outline-offset: 2px;
 }
@@ -172,6 +174,86 @@ select:focus-visible {
     margin: 8px 0;
     color: var(--secondary);
     font-size: 13px;
+}
+
+/* =====================================================
+   INTERACTIVE ORGANISATION LEGEND
+===================================================== */
+
+.organisation-legend {
+    padding: 12px 16px;
+    margin-bottom: 10px;
+
+    background: var(--panel);
+    border: 1px solid var(--grid);
+}
+
+.legend-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.legend-heading {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.legend-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.legend-button {
+    padding: 5px 10px;
+
+    background: white;
+    border: 1px solid var(--axis);
+    border-radius: 3px;
+
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.legend-button:hover {
+    background: #e2e8eb;
+}
+
+#organisationFilters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-top: 12px;
+}
+
+.legend-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    cursor: pointer;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.legend-filter input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.legend-colour {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    flex-shrink: 0;
 }
 
 /* =====================================================
@@ -260,9 +342,6 @@ select:focus-visible {
 
 /* =====================================================
    RELATIONSHIP LINKS
-
-   All connectors have the same width.
-   Strength controls transparency through JavaScript.
 ===================================================== */
 
 .relationship-link {
@@ -294,8 +373,6 @@ select:focus-visible {
 
 /* =====================================================
    LABELS
-
-   Text is centred inside each bubble.
 ===================================================== */
 
 .bubble-label {
@@ -312,21 +389,6 @@ select:focus-visible {
     stroke: white;
     stroke-width: 2px;
     stroke-linejoin: round;
-}
-
-/* =====================================================
-   LEGEND
-===================================================== */
-
-.legend-title {
-    font-size: 12px;
-    font-weight: 700;
-    fill: var(--text);
-}
-
-.legend-label {
-    font-size: 11px;
-    fill: var(--secondary);
 }
 
 /* =====================================================
@@ -419,6 +481,10 @@ select:focus-visible {
 
     .bubble-label {
         display: none;
+    }
+
+    #organisationFilters {
+        gap: 10px 14px;
     }
 
 }
@@ -522,6 +588,48 @@ select:focus-visible {
 <main class="scrolly">
 
     <div class="graphic-column">
+
+        <!-- INTERACTIVE LEGEND -->
+
+        <div
+            id="organisationLegend"
+            class="organisation-legend"
+            aria-label="Filter by organisation type"
+        >
+
+            <div class="legend-header">
+
+                <span class="legend-heading">
+                    Organisation type
+                </span>
+
+                <div class="legend-actions">
+
+                    <button
+                        type="button"
+                        id="selectAllTypes"
+                        class="legend-button"
+                    >
+                        Select all
+                    </button>
+
+                    <button
+                        type="button"
+                        id="clearAllTypes"
+                        class="legend-button"
+                    >
+                        Clear all
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="organisationFilters"></div>
+
+        </div>
+
+        <!-- CHART -->
 
         <div class="chart-shell">
 
@@ -633,8 +741,8 @@ select:focus-visible {
                 <h2>Explore the system</h2>
 
                 <p>
-                    Use the three dropdown menus to explore
-                    organisational characteristics and relationships.
+                    Use the dropdown menus and organisation-type
+                    filters to explore the system.
 
                     Bubble size and colour remain consistent.
                 </p>
@@ -666,7 +774,7 @@ const height = 700;
 
 const margin = {
     top: 55,
-    right: 175,
+    right: 85,
     bottom: 75,
     left: 85
 };
@@ -741,7 +849,9 @@ const state = {
 
     relationship: "None",
 
-    selectedOrganisation: null
+    selectedOrganisation: null,
+
+    visibleTypes: new Set()
 
 };
 
@@ -753,6 +863,8 @@ let organisations = [];
 
 let relationships = [];
 
+let organisationTypes = [];
+
 let currentData = [];
 
 let positions = new Map();
@@ -763,8 +875,6 @@ let radiusScale;
 
 /* =====================================================
    COLOURS
-
-   Colour always represents organisation type.
 ===================================================== */
 
 const colour = d3.scaleOrdinal()
@@ -794,17 +904,8 @@ const colour = d3.scaleOrdinal()
 const svg = d3
     .select("#chart")
     .append("svg")
-
-    .attr(
-        "viewBox",
-        `0 0 ${width} ${height}`
-    )
-
-    .attr(
-        "role",
-        "img"
-    )
-
+    .attr("viewBox", `0 0 ${width} ${height}`)
+    .attr("role", "img")
     .attr(
         "aria-label",
         "Organisation capability and relationship map"
@@ -812,8 +913,6 @@ const svg = d3
 
 /* =====================================================
    LAYERS
-
-   Relationships are behind bubbles.
 ===================================================== */
 
 const gridLayer = svg.append("g");
@@ -827,8 +926,6 @@ const bubbleLayer = svg.append("g");
 const labelLayer = svg.append("g");
 
 const axisLayer = svg.append("g");
-
-const legendLayer = svg.append("g");
 
 /* =====================================================
    AXIS GROUPS
@@ -1041,6 +1138,18 @@ Promise.all([
         d.type
     );
 
+    organisationTypes = Array.from(
+        new Set(
+            organisations
+                .map(d => d.organisationType)
+                .filter(Boolean)
+        )
+    ).sort(d3.ascending);
+
+    // All organisation types are initially visible.
+
+    state.visibleTypes = new Set(organisationTypes);
+
     validateRelationships();
 
     createControls();
@@ -1103,11 +1212,6 @@ function validateRelationships() {
     relationships = relationships.filter(d =>
         ids.has(d.source) &&
         ids.has(d.target)
-    );
-
-    console.log(
-        "Valid relationships:",
-        relationships.length
     );
 
 }
@@ -1219,6 +1323,111 @@ function updateControls() {
 }
 
 /* =====================================================
+   INTERACTIVE ORGANISATION LEGEND
+===================================================== */
+
+function createLegend() {
+
+    const container = d3.select("#organisationFilters");
+
+    const items = container
+        .selectAll(".legend-filter")
+        .data(organisationTypes)
+        .join("label")
+        .attr("class", "legend-filter");
+
+    items.each(function(type) {
+
+        const label = d3.select(this);
+
+        label.selectAll("*").remove();
+
+        label.append("input")
+            .attr("type", "checkbox")
+            .property(
+                "checked",
+                state.visibleTypes.has(type)
+            )
+            .on("change", function() {
+
+                if (this.checked) {
+                    state.visibleTypes.add(type);
+                } else {
+                    state.visibleTypes.delete(type);
+                }
+
+                state.selectedOrganisation = null;
+
+                hideTooltip();
+
+                updateChart(false);
+
+            });
+
+        label.append("span")
+            .attr("class", "legend-colour")
+            .style("background-color", colour(type))
+            .attr("aria-hidden", "true");
+
+        label.append("span")
+            .text(type);
+
+    });
+
+    // Select all organisation types.
+
+    d3.select("#selectAllTypes")
+        .on("click", function() {
+
+            state.visibleTypes =
+                new Set(organisationTypes);
+
+            updateLegendCheckboxes();
+
+            state.selectedOrganisation = null;
+
+            hideTooltip();
+
+            updateChart(false);
+
+        });
+
+    // Clear all organisation types.
+
+    d3.select("#clearAllTypes")
+        .on("click", function() {
+
+            state.visibleTypes = new Set();
+
+            updateLegendCheckboxes();
+
+            state.selectedOrganisation = null;
+
+            hideTooltip();
+
+            updateChart(false);
+
+        });
+
+}
+
+/* =====================================================
+   UPDATE LEGEND CHECKBOXES
+===================================================== */
+
+function updateLegendCheckboxes() {
+
+    d3.select("#organisationFilters")
+        .selectAll(".legend-filter")
+        .select("input")
+        .property(
+            "checked",
+            d => state.visibleTypes.has(d)
+        );
+
+}
+
+/* =====================================================
    GET VISIBLE RELATIONSHIPS
 ===================================================== */
 
@@ -1240,6 +1449,11 @@ function getVisibleRelationships() {
 
 /* =====================================================
    CREATE AXIS SCALE
+
+   Important:
+   Scales use ALL organisations, not just filtered ones.
+
+   Filtering therefore never changes bubble coordinates.
 ===================================================== */
 
 function createAxisScale(field, range) {
@@ -1306,9 +1520,19 @@ function bubbleRadius(d) {
 
 function updateChart(animate = true) {
 
+    // Filter by:
+    // 1. Available X value
+    // 2. Available Y value
+    // 3. Selected organisation types
+
     currentData = organisations.filter(d =>
+
         Number.isFinite(d[state.x]) &&
-        Number.isFinite(d[state.y])
+
+        Number.isFinite(d[state.y]) &&
+
+        state.visibleTypes.has(d.organisationType)
+
     );
 
     xScale = createAxisScale(
@@ -1328,6 +1552,9 @@ function updateChart(animate = true) {
     );
 
     radiusScale = createRadiusScale();
+
+    // Positions are keyed by organisation ID.
+    // Only visible organisations are included.
 
     positions = new Map(
 
@@ -1488,10 +1715,8 @@ function updateAxes(duration) {
 /* =====================================================
    RELATIONSHIP STRENGTH OPACITY
 
-   Strength 1   = 0.15 opacity
-   Strength 100 = 0.95 opacity
-
-   Stronger relationships appear darker.
+   Strength 1   = 0.15
+   Strength 100 = 0.95
 ===================================================== */
 
 const strengthOpacity = d3.scaleLinear()
@@ -1501,8 +1726,6 @@ const strengthOpacity = d3.scaleLinear()
 
 /* =====================================================
    RELATIONSHIP OPACITY
-
-   Preserves strength differences during highlighting.
 ===================================================== */
 
 function relationshipOpacity(d) {
@@ -1527,6 +1750,9 @@ function relationshipOpacity(d) {
 
 /* =====================================================
    UPDATE RELATIONSHIPS
+
+   Links are displayed only when BOTH organisations
+   are visible in the current filtered chart.
 ===================================================== */
 
 function updateRelationships(duration) {
@@ -1536,8 +1762,6 @@ function updateRelationships(duration) {
             positions.has(d.source) &&
             positions.has(d.target)
         );
-
-    // Group relationships by unordered organisation pair.
 
     const grouped = d3.group(
         visible,
@@ -1578,9 +1802,7 @@ function updateRelationships(duration) {
         .data(linkData, d => d.id);
 
     selection.exit()
-        .transition()
-        .duration(duration)
-        .style("stroke-opacity", 0)
+        .interrupt()
         .remove();
 
     const entered = selection.enter()
@@ -1600,8 +1822,6 @@ function updateRelationships(duration) {
             `${d.targetName || d.target}: ` +
             `${d.type}, strength ${formatValue(d.strength)}`
         );
-
-    // Fixed line width, variable opacity.
 
     merged
         .transition()
@@ -1632,8 +1852,6 @@ function createRelationshipPath(d) {
     const dy = target.y - source.y;
 
     const distance = Math.hypot(dx, dy);
-
-    // Handle organisations with identical coordinates.
 
     if (distance < 0.001) {
 
@@ -1687,8 +1905,6 @@ function createRelationshipPath(d) {
 
 /* =====================================================
    RELATIONSHIP HOVER
-
-   Highlight without overriding strength opacity.
 ===================================================== */
 
 function relationshipEnter(event, d) {
@@ -1731,9 +1947,7 @@ function updateBubbles(duration) {
         .data(currentData, d => d.id);
 
     bubbles.exit()
-        .transition()
-        .duration(duration)
-        .attr("r", 0)
+        .interrupt()
         .remove();
 
     const entered = bubbles.enter()
@@ -1816,8 +2030,6 @@ function bubbleOpacity(d) {
 
 /* =====================================================
    UPDATE LABELS
-
-   Labels are centred inside bubbles.
 ===================================================== */
 
 function updateLabels(duration) {
@@ -2042,56 +2254,7 @@ function refreshHighlights() {
 }
 
 /* =====================================================
-   LEGEND
-===================================================== */
-
-function createLegend() {
-
-    const types = Array.from(
-        new Set(
-            organisations.map(
-                d => d.organisationType
-            )
-        )
-    ).filter(Boolean);
-
-    const legend = legendLayer
-        .attr(
-            "transform",
-            `translate(${width - margin.right + 20},${margin.top})`
-        );
-
-    legend.append("text")
-        .attr("class", "legend-title")
-        .text("Organisation type");
-
-    const items = legend
-        .selectAll(".legend-item")
-        .data(types)
-        .join("g")
-        .attr("class", "legend-item")
-        .attr(
-            "transform",
-            (d, i) => `translate(0,${25 + i * 28})`
-        );
-
-    items.append("circle")
-        .attr("r", 7)
-        .attr("fill", d => colour(d));
-
-    items.append("text")
-        .attr("class", "legend-label")
-        .attr("x", 16)
-        .attr("y", 4)
-        .text(d => d);
-
-}
-
-/* =====================================================
    SCROLLY SCENES
-
-   Each scene independently controls:
-   X, Y and relationship type.
 ===================================================== */
 
 const scenes = {
@@ -2140,6 +2303,8 @@ const scenes = {
 
 /* =====================================================
    APPLY SCENE
+
+   Organisation-type filters are deliberately NOT reset.
 ===================================================== */
 
 function applyScene(name, animate = true) {
@@ -2283,7 +2448,7 @@ function updateStatus() {
 
     d3.select("#chartStatus")
         .text(
-            `${currentData.length} organisations. ` +
+            `${currentData.length} organisations visible. ` +
             `X: ${state.x}. ` +
             `Y: ${state.y}. ` +
             `${relationshipText}.`
