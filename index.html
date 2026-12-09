@@ -1559,12 +1559,12 @@ function updateAxes(duration) {
 /* =====================================================
    RELATIONSHIP STRENGTH
 
-   Controls line thickness.
+   Controls line weight.
 ===================================================== */
 
-const relationshipWidth = d3.scaleLinear()
+const strengthOpacity = d3.scaleLinear()
     .domain([1, 100])
-    .range([1, 10])
+    .range([0.08, 0.95])
     .clamp(true);
 
 
@@ -1645,21 +1645,14 @@ function updateRelationships(duration) {
             `${d.type}, strength ${formatValue(d.strength)}`
         );
 
-    merged
-        .transition()
-        .duration(duration)
-        .attr("d", createRelationshipPath)
-        .attr(
-            "stroke-width",
-            d => Number.isFinite(d.strength)
-                ? relationshipWidth(d.strength)
-                : 1.5
-        )
-        .style("stroke-opacity", d =>
-            state.selectedOrganisation
-                ? relationshipOpacity(d)
-                : 0.45
-        );
+merged
+    .transition()
+    .duration(duration)
+    .attr("d", createRelationshipPath)
+    .attr("stroke-width", 2.5)
+    .style("stroke-opacity", d =>
+        relationshipOpacity(d)
+    );
 
 }
 
@@ -1749,16 +1742,21 @@ function createRelationshipPath(d) {
 
 function relationshipOpacity(d) {
 
+    const baseOpacity = Number.isFinite(d.strength)
+        ? strengthOpacity(d.strength)
+        : 0.4;
+
     if (!state.selectedOrganisation) {
-        return 0.45;
+        return baseOpacity;
     }
 
     const connected =
         d.source === state.selectedOrganisation ||
         d.target === state.selectedOrganisation;
 
-    return connected ? 0.9 : 0.025;
-
+    return connected
+        ? baseOpacity
+        : 0.02;
 }
 
 
