@@ -4,11 +4,7 @@
 <head>
 
 <meta charset="UTF-8">
-
-<meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>PHI Organisation Map</title>
 
@@ -44,9 +40,10 @@ body {
     color: var(--text);
     background: var(--background);
 }
-/* ==========================================
+
+/* =====================================================
    PERMANENT DRAFT BANNER
-========================================== */
+===================================================== */
 
 .draft-banner {
     position: sticky;
@@ -65,6 +62,7 @@ body {
     font-size: 15px;
     font-weight: 700;
 }
+
 /* =====================================================
    HEADER
 ===================================================== */
@@ -152,7 +150,7 @@ select:focus-visible {
 
 .graphic-column {
     position: sticky;
-    top: 60px;
+    top: 70px;
     align-self: start;
 }
 
@@ -262,11 +260,15 @@ select:focus-visible {
 
 /* =====================================================
    RELATIONSHIP LINKS
+
+   All connectors have the same width.
+   Strength controls transparency through JavaScript.
 ===================================================== */
 
 .relationship-link {
     fill: none;
-    stroke: #768692;
+    stroke: #425563;
+    stroke-width: 2.5px;
     stroke-linecap: round;
     stroke-linejoin: round;
     pointer-events: stroke;
@@ -292,14 +294,18 @@ select:focus-visible {
 
 /* =====================================================
    LABELS
+
+   Text is centred inside each bubble.
 ===================================================== */
 
 .bubble-label {
     fill: var(--text);
     font-size: 11px;
     font-weight: 700;
+
     text-anchor: middle;
     dominant-baseline: middle;
+
     pointer-events: none;
 
     paint-order: stroke;
@@ -384,7 +390,7 @@ select:focus-visible {
     }
 
     .graphic-column {
-        top: 0;
+        top: 70px;
         z-index: 2;
         background: white;
     }
@@ -434,32 +440,38 @@ select:focus-visible {
 </head>
 
 <body>
+
+<!-- =====================================================
+     DRAFT BANNER
+===================================================== -->
+
 <div class="draft-banner" role="note">
-    Please note, this visualisation draft and not for circulation. The data used is illustrative only.
+    Please note, this visualisation is a draft and not for circulation.
+    The data used is illustrative only.
 </div>
+
 <!-- =====================================================
      HEADER
 ===================================================== -->
 
 <header>
 
-<h1>
-    Public health intelligence organisation map
-</h1>
+    <h1>
+        Public health intelligence organisation map
+    </h1>
 
-<p>
-    Explore the characteristics of organisations across the
-    public health intelligence system.
+    <p>
+        Explore the characteristics of organisations across the
+        public health intelligence system.
 
-    Position represents selected characteristics,
-    bubble area represents organisation size,
-    and colour represents organisation type.
+        Position represents selected characteristics,
+        bubble area represents organisation size,
+        and colour represents organisation type.
 
-    Relationships can be explored using the third selector.
-</p>
+        Relationships can be explored using the third selector.
+    </p>
 
 </header>
-
 
 <!-- =====================================================
      CONTROLS
@@ -467,44 +479,41 @@ select:focus-visible {
 
 <section class="controls">
 
-<div class="controls-grid">
+    <div class="controls-grid">
 
-    <div class="control">
+        <div class="control">
 
-        <label for="xSelect">
-            X axis
-        </label>
+            <label for="xSelect">
+                X axis
+            </label>
 
-        <select id="xSelect"></select>
+            <select id="xSelect"></select>
+
+        </div>
+
+        <div class="control">
+
+            <label for="ySelect">
+                Y axis
+            </label>
+
+            <select id="ySelect"></select>
+
+        </div>
+
+        <div class="control">
+
+            <label for="relationshipSelect">
+                Relationship type
+            </label>
+
+            <select id="relationshipSelect"></select>
+
+        </div>
 
     </div>
-
-
-    <div class="control">
-
-        <label for="ySelect">
-            Y axis
-        </label>
-
-        <select id="ySelect"></select>
-
-    </div>
-
-
-    <div class="control">
-
-        <label for="relationshipSelect">
-            Relationship type
-        </label>
-
-        <select id="relationshipSelect"></select>
-
-    </div>
-
-</div>
 
 </section>
-
 
 <!-- =====================================================
      SCROLLYTELLING
@@ -512,149 +521,131 @@ select:focus-visible {
 
 <main class="scrolly">
 
-<div class="graphic-column">
+    <div class="graphic-column">
 
-    <div class="chart-shell">
+        <div class="chart-shell">
 
-        <div id="chart"></div>
+            <div id="chart"></div>
 
-        <div
-            id="tooltip"
-            class="tooltip"
-            role="tooltip"
-            aria-hidden="true"
-        ></div>
+            <div
+                id="tooltip"
+                class="tooltip"
+                role="tooltip"
+                aria-hidden="true"
+            ></div>
+
+        </div>
+
+        <p
+            id="chartStatus"
+            class="chart-status"
+            aria-live="polite"
+        ></p>
 
     </div>
 
-    <p
-        id="chartStatus"
-        class="chart-status"
-        aria-live="polite"
-    ></p>
+    <div class="steps">
 
-</div>
+        <section
+            class="step"
+            data-scene="capability"
+        >
 
+            <div class="step-content">
 
-<div class="steps">
+                <h2>Capability and innovation</h2>
 
+                <p>
+                    Organisations are positioned according to
+                    analytical capability and innovation.
 
-    <section
-        class="step"
-        data-scene="capability"
-    >
+                    Bubble area represents organisation size.
+                </p>
 
-        <div class="step-content">
+            </div>
 
-            <h2>
-                Capability and innovation
-            </h2>
+        </section>
 
-            <p>
-                Organisations are positioned according to
-                analytical capability and innovation.
+        <section
+            class="step"
+            data-scene="specialism"
+        >
 
-                Bubble area represents organisation size.
-            </p>
+            <div class="step-content">
 
-        </div>
+                <h2>Public health specialism</h2>
 
-    </section>
+                <p>
+                    Organisations are compared by the extent
+                    to which they specialise in public health
+                    and public health intelligence.
+                </p>
 
+            </div>
 
-    <section
-        class="step"
-        data-scene="specialism"
-    >
+        </section>
 
-        <div class="step-content">
+        <section
+            class="step"
+            data-scene="autonomy"
+        >
 
-            <h2>
-                Public health specialism
-            </h2>
+            <div class="step-content">
 
-            <p>
-                Organisations are compared by the extent
-                to which they specialise in public health
-                and public health intelligence.
-            </p>
+                <h2>Autonomy and capability</h2>
 
-        </div>
+                <p>
+                    Changing the dimensions provides another
+                    perspective on organisational characteristics.
+                </p>
 
-    </section>
+            </div>
 
+        </section>
 
-    <section
-        class="step"
-        data-scene="autonomy"
-    >
+        <section
+            class="step"
+            data-scene="network"
+        >
 
-        <div class="step-content">
+            <div class="step-content">
 
-            <h2>
-                Autonomy and capability
-            </h2>
+                <h2>Relationships across organisations</h2>
 
-            <p>
-                Changing the dimensions provides another
-                perspective on organisational characteristics.
-            </p>
+                <p>
+                    Organisations are connected through different
+                    forms of collaboration, support and governance.
 
-        </div>
+                    Darker connections represent stronger relationships.
+                </p>
 
-    </section>
+            </div>
 
+        </section>
 
-    <section
-        class="step"
-        data-scene="network"
-    >
+        <section
+            class="step"
+            data-scene="explore"
+        >
 
-        <div class="step-content">
+            <div class="step-content">
 
-            <h2>
-                Relationships across organisations
-            </h2>
+                <h2>Explore the system</h2>
 
-            <p>
-                Organisations are connected through different
-                forms of collaboration, support and governance.
+                <p>
+                    Use the three dropdown menus to explore
+                    organisational characteristics and relationships.
 
-                The relationship selector allows these
-                connections to be explored independently.
-            </p>
+                    Bubble size and colour remain consistent.
+                </p>
 
-        </div>
+            </div>
 
-    </section>
+        </section>
 
-
-    <section
-        class="step"
-        data-scene="explore"
-    >
-
-        <div class="step-content">
-
-            <h2>
-                Explore the system
-            </h2>
-
-            <p>
-                Use the three dropdown menus to explore
-                organisational characteristics and relationships.
-
-                Bubble size and colour remain consistent.
-            </p>
-
-        </div>
-
-    </section>
-
-</div>
+    </div>
 
 </main>
-
 
 <script>
 
@@ -662,12 +653,9 @@ select:focus-visible {
    DATA FILES
 ===================================================== */
 
-const organisationsURL =
-    "data/organisations.csv";
+const organisationsURL = "data/organisations.csv";
 
-const relationshipsURL =
-    "data/relationships.csv";
-
+const relationshipsURL = "data/relationships.csv";
 
 /* =====================================================
    DIMENSIONS
@@ -682,7 +670,6 @@ const margin = {
     bottom: 75,
     left: 85
 };
-
 
 /* =====================================================
    AXIS MEASURES
@@ -742,7 +729,6 @@ const axisMeasures = [
 
 ];
 
-
 /* =====================================================
    STATE
 ===================================================== */
@@ -759,7 +745,6 @@ const state = {
 
 };
 
-
 /* =====================================================
    DATA VARIABLES
 ===================================================== */
@@ -775,7 +760,6 @@ let positions = new Map();
 let xScale;
 let yScale;
 let radiusScale;
-
 
 /* =====================================================
    COLOURS
@@ -803,7 +787,6 @@ const colour = d3.scaleOrdinal()
 
     .unknown("#768692");
 
-
 /* =====================================================
    SVG
 ===================================================== */
@@ -827,76 +810,59 @@ const svg = d3
         "Organisation capability and relationship map"
     );
 
-
 /* =====================================================
    LAYERS
 
    Relationships are behind bubbles.
 ===================================================== */
 
-const gridLayer =
-    svg.append("g");
+const gridLayer = svg.append("g");
 
-const referenceLayer =
-    svg.append("g");
+const referenceLayer = svg.append("g");
 
-const linkLayer =
-    svg.append("g");
+const linkLayer = svg.append("g");
 
-const bubbleLayer =
-    svg.append("g");
+const bubbleLayer = svg.append("g");
 
-const labelLayer =
-    svg.append("g");
+const labelLayer = svg.append("g");
 
-const axisLayer =
-    svg.append("g");
+const axisLayer = svg.append("g");
 
-const legendLayer =
-    svg.append("g");
-
+const legendLayer = svg.append("g");
 
 /* =====================================================
    AXIS GROUPS
 ===================================================== */
 
-const xGrid =
-    gridLayer.append("g")
-        .attr("class", "grid");
+const xGrid = gridLayer.append("g")
+    .attr("class", "grid");
 
-const yGrid =
-    gridLayer.append("g")
-        .attr("class", "grid");
+const yGrid = gridLayer.append("g")
+    .attr("class", "grid");
 
-const xAxis =
-    axisLayer.append("g")
-        .attr("class", "axis");
+const xAxis = axisLayer.append("g")
+    .attr("class", "axis");
 
-const yAxis =
-    axisLayer.append("g")
-        .attr("class", "axis");
+const yAxis = axisLayer.append("g")
+    .attr("class", "axis");
 
-const xTitle =
-    axisLayer.append("text")
-        .attr("class", "axis-title");
+const xTitle = axisLayer.append("text")
+    .attr("class", "axis-title");
 
-const yTitle =
-    axisLayer.append("text")
-        .attr("class", "axis-title");
-
+const yTitle = axisLayer.append("text")
+    .attr("class", "axis-title");
 
 /* =====================================================
    REFERENCE LINES
 ===================================================== */
 
-const verticalReference =
-    referenceLayer.append("line")
-        .attr("class", "reference-line");
+const verticalReference = referenceLayer
+    .append("line")
+    .attr("class", "reference-line");
 
-const horizontalReference =
-    referenceLayer.append("line")
-        .attr("class", "reference-line");
-
+const horizontalReference = referenceLayer
+    .append("line")
+    .attr("class", "reference-line");
 
 /* =====================================================
    HELPERS
@@ -920,7 +886,6 @@ function toNumber(value) {
 
 }
 
-
 function normaliseID(value) {
 
     const text = String(value ?? "").trim();
@@ -929,7 +894,6 @@ function normaliseID(value) {
         return "";
     }
 
-    // Remove Excel's trailing .0 from integer IDs.
     if (/^\d+\.0+$/.test(text)) {
         return text.split(".")[0];
     }
@@ -937,7 +901,6 @@ function normaliseID(value) {
     return text;
 
 }
-
 
 function escapeHTML(value) {
 
@@ -950,7 +913,6 @@ function escapeHTML(value) {
 
 }
 
-
 function formatValue(value) {
 
     if (!Number.isFinite(value)) {
@@ -962,7 +924,6 @@ function formatValue(value) {
 
 }
 
-
 function getAxisConfig(field) {
 
     return axisMeasures.find(
@@ -970,7 +931,6 @@ function getAxisConfig(field) {
     );
 
 }
-
 
 /* =====================================================
    PARSE ORGANISATIONS
@@ -993,42 +953,31 @@ function parseOrganisation(d) {
         geography:
             String(d.Geography ?? "").trim(),
 
-        Size:
-            toNumber(d.Size),
+        Size: toNumber(d.Size),
 
-        PHI_Capacity:
-            toNumber(d.PHI_Capacity),
+        PHI_Capacity: toNumber(d.PHI_Capacity),
 
-        Capability:
-            toNumber(d.Capability),
+        Capability: toNumber(d.Capability),
 
-        PH_Specialised:
-            toNumber(d.PH_Specialised),
+        PH_Specialised: toNumber(d.PH_Specialised),
 
         PH_Intelligence_Specialised:
             toNumber(d.PH_Intelligence_Specialised),
 
-        Autonomy:
-            toNumber(d.Autonomy),
+        Autonomy: toNumber(d.Autonomy),
 
-        Innovation:
-            toNumber(d.Innovation),
+        Innovation: toNumber(d.Innovation),
 
-        Source_quantity:
-            toNumber(d.Source_quantity),
+        Source_quantity: toNumber(d.Source_quantity),
 
-        Output_quantity:
-            toNumber(d.Output_quantity)
+        Output_quantity: toNumber(d.Output_quantity)
 
     };
 
 }
 
-
 /* =====================================================
    PARSE RELATIONSHIPS
-
-   Uses your seven CSV headings.
 ===================================================== */
 
 function parseRelationship(d) {
@@ -1059,7 +1008,6 @@ function parseRelationship(d) {
     };
 
 }
-
 
 /* =====================================================
    LOAD BOTH CSV FILES
@@ -1128,7 +1076,6 @@ Promise.all([
 
 });
 
-
 /* =====================================================
    VALIDATE RELATIONSHIPS
 ===================================================== */
@@ -1164,7 +1111,6 @@ function validateRelationships() {
     );
 
 }
-
 
 /* =====================================================
    CREATE X AND Y CONTROLS
@@ -1208,11 +1154,8 @@ function createControls() {
 
 }
 
-
 /* =====================================================
    CREATE RELATIONSHIP DROPDOWN
-
-   Automatically uses relationship_type.
 ===================================================== */
 
 function createRelationshipSelector() {
@@ -1258,7 +1201,6 @@ function createRelationshipSelector() {
 
 }
 
-
 /* =====================================================
    UPDATE CONTROLS
 ===================================================== */
@@ -1275,7 +1217,6 @@ function updateControls() {
         .property("value", state.relationship);
 
 }
-
 
 /* =====================================================
    GET VISIBLE RELATIONSHIPS
@@ -1297,12 +1238,8 @@ function getVisibleRelationships() {
 
 }
 
-
 /* =====================================================
    CREATE AXIS SCALE
-
-   Scores use 0-100.
-   Counts use data-driven scales.
 ===================================================== */
 
 function createAxisScale(field, range) {
@@ -1330,11 +1267,10 @@ function createAxisScale(field, range) {
 
 }
 
-
 /* =====================================================
-   FIXED BUBBLE SIZE VARIABLE
+   BUBBLE SIZE
 
-   Always uses Size.
+   Always driven by Size.
 ===================================================== */
 
 function createRadiusScale() {
@@ -1351,7 +1287,6 @@ function createRadiusScale() {
 
 }
 
-
 function bubbleRadius(d) {
 
     if (!Number.isFinite(d.Size) || d.Size <= 0) {
@@ -1364,7 +1299,6 @@ function bubbleRadius(d) {
     );
 
 }
-
 
 /* =====================================================
    MAIN CHART UPDATE
@@ -1394,9 +1328,6 @@ function updateChart(animate = true) {
     );
 
     radiusScale = createRadiusScale();
-
-    // IMPORTANT:
-    // Positions are keyed by organisation ID.
 
     positions = new Map(
 
@@ -1432,7 +1363,6 @@ function updateChart(animate = true) {
     updateStatus();
 
 }
-
 
 /* =====================================================
    UPDATE AXES
@@ -1555,18 +1485,45 @@ function updateAxes(duration) {
 
 }
 
-
 /* =====================================================
-   RELATIONSHIP STRENGTH
+   RELATIONSHIP STRENGTH OPACITY
 
-   Controls line weight.
+   Strength 1   = 0.15 opacity
+   Strength 100 = 0.95 opacity
+
+   Stronger relationships appear darker.
 ===================================================== */
 
 const strengthOpacity = d3.scaleLinear()
     .domain([1, 100])
-    .range([0.08, 0.95])
+    .range([0.15, 0.95])
     .clamp(true);
 
+/* =====================================================
+   RELATIONSHIP OPACITY
+
+   Preserves strength differences during highlighting.
+===================================================== */
+
+function relationshipOpacity(d) {
+
+    const baseOpacity = Number.isFinite(d.strength)
+        ? strengthOpacity(d.strength)
+        : 0.4;
+
+    if (!state.selectedOrganisation) {
+        return baseOpacity;
+    }
+
+    const connected =
+        d.source === state.selectedOrganisation ||
+        d.target === state.selectedOrganisation;
+
+    return connected
+        ? baseOpacity
+        : 0.02;
+
+}
 
 /* =====================================================
    UPDATE RELATIONSHIPS
@@ -1581,7 +1538,6 @@ function updateRelationships(duration) {
         );
 
     // Group relationships by unordered organisation pair.
-    // This allows multiple links between the same bubbles.
 
     const grouped = d3.group(
         visible,
@@ -1645,22 +1601,22 @@ function updateRelationships(duration) {
             `${d.type}, strength ${formatValue(d.strength)}`
         );
 
-merged
-    .transition()
-    .duration(duration)
-    .attr("d", createRelationshipPath)
-    .attr("stroke-width", 2.5)
-    .style("stroke-opacity", d =>
-        relationshipOpacity(d)
-    );
+    // Fixed line width, variable opacity.
+
+    merged
+        .transition()
+        .duration(duration)
+        .attr("d", createRelationshipPath)
+        .attr("stroke-width", 2.5)
+        .style(
+            "stroke-opacity",
+            d => relationshipOpacity(d)
+        );
 
 }
 
-
 /* =====================================================
    CURVED RELATIONSHIP PATHS
-
-   Supports multiple links between the same nodes.
 ===================================================== */
 
 function createRelationshipPath(d) {
@@ -1703,9 +1659,6 @@ function createRelationshipPath(d) {
     const normalX = -dy / distance;
     const normalY = dx / distance;
 
-    // A gentle baseline curve, with additional
-    // separation for multiple relationships.
-
     const baselineCurve =
         Math.min(35, distance * 0.08);
 
@@ -1714,9 +1667,6 @@ function createRelationshipPath(d) {
 
     const curve =
         baselineCurve + separation;
-
-    // Use a consistent endpoint order for the
-    // curvature calculation, even for reversed links.
 
     const direction =
         d.source < d.target ? 1 : -1;
@@ -1735,35 +1685,20 @@ function createRelationshipPath(d) {
 
 }
 
-
 /* =====================================================
-   RELATIONSHIP HIGHLIGHTING
+   RELATIONSHIP HOVER
+
+   Highlight without overriding strength opacity.
 ===================================================== */
-
-function relationshipOpacity(d) {
-
-    const baseOpacity = Number.isFinite(d.strength)
-        ? strengthOpacity(d.strength)
-        : 0.4;
-
-    if (!state.selectedOrganisation) {
-        return baseOpacity;
-    }
-
-    const connected =
-        d.source === state.selectedOrganisation ||
-        d.target === state.selectedOrganisation;
-
-    return connected
-        ? baseOpacity
-        : 0.02;
-}
-
 
 function relationshipEnter(event, d) {
 
     d3.select(event.currentTarget)
-        .style("stroke-opacity", 0.95);
+        .attr("stroke", "#212b32")
+        .style(
+            "stroke-opacity",
+            relationshipOpacity(d)
+        );
 
     d3.select("#chartStatus")
         .text(
@@ -1774,15 +1709,16 @@ function relationshipEnter(event, d) {
 
 }
 
+function relationshipLeave(event) {
 
-function relationshipLeave() {
+    d3.select(event.currentTarget)
+        .attr("stroke", "#425563");
 
     refreshHighlights();
 
     updateStatus();
 
 }
-
 
 /* =====================================================
    UPDATE BUBBLES
@@ -1843,7 +1779,6 @@ function updateBubbles(duration) {
 
 }
 
-
 /* =====================================================
    BUBBLE HIGHLIGHTING
 ===================================================== */
@@ -1879,9 +1814,10 @@ function bubbleOpacity(d) {
 
 }
 
-
 /* =====================================================
    UPDATE LABELS
+
+   Labels are centred inside bubbles.
 ===================================================== */
 
 function updateLabels(duration) {
@@ -1899,25 +1835,18 @@ function updateLabels(duration) {
         .text(d => d.organisation)
         .transition()
         .duration(duration)
-.attr(
-    "x",
-    d => xScale(d[state.x])
-)
-.attr(
-    "y",
-    d => yScale(d[state.y])
-)
-.attr(
-    "text-anchor",
-    "middle"
-)
-.attr(
-    "dominant-baseline",
-    "middle"
-);
+        .attr(
+            "x",
+            d => xScale(d[state.x])
+        )
+        .attr(
+            "y",
+            d => yScale(d[state.y])
+        )
+        .attr("text-anchor", "middle")
+        .attr("dominant-baseline", "middle");
 
 }
-
 
 /* =====================================================
    ORGANISATION TOOLTIP
@@ -1972,7 +1901,6 @@ function showOrganisation(event, d) {
 
 }
 
-
 /* =====================================================
    TOOLTIP ROW
 ===================================================== */
@@ -2001,7 +1929,6 @@ function tooltipRow(label, value) {
 
 }
 
-
 /* =====================================================
    TOOLTIP POSITION
 ===================================================== */
@@ -2018,15 +1945,14 @@ function moveTooltip(event) {
     const tooltipWidth = tooltipNode.offsetWidth;
     const tooltipHeight = tooltipNode.offsetHeight;
 
-    // Pointer events have clientX/clientY.
-    // Keyboard focus events do not.
-
     let pointerX;
     let pointerY;
 
-    if (Number.isFinite(event.clientX) &&
+    if (
+        Number.isFinite(event.clientX) &&
         Number.isFinite(event.clientY) &&
-        event.type !== "focus") {
+        event.type !== "focus"
+    ) {
 
         pointerX = event.clientX - shell.left;
         pointerY = event.clientY - shell.top;
@@ -2071,7 +1997,6 @@ function moveTooltip(event) {
 
 }
 
-
 /* =====================================================
    HIDE TOOLTIP
 ===================================================== */
@@ -2084,7 +2009,6 @@ function hideTooltip() {
 
 }
 
-
 function hideOrganisation() {
 
     state.selectedOrganisation = null;
@@ -2094,7 +2018,6 @@ function hideOrganisation() {
     refreshHighlights();
 
 }
-
 
 /* =====================================================
    REFRESH HIGHLIGHTS
@@ -2118,7 +2041,6 @@ function refreshHighlights() {
 
 }
 
-
 /* =====================================================
    LEGEND
 ===================================================== */
@@ -2136,10 +2058,7 @@ function createLegend() {
     const legend = legendLayer
         .attr(
             "transform",
-            `translate(
-                ${width - margin.right + 20},
-                ${margin.top}
-            )`
+            `translate(${width - margin.right + 20},${margin.top})`
         );
 
     legend.append("text")
@@ -2150,14 +2069,10 @@ function createLegend() {
         .selectAll(".legend-item")
         .data(types)
         .join("g")
-        .attr(
-            "class",
-            "legend-item"
-        )
+        .attr("class", "legend-item")
         .attr(
             "transform",
-            (d, i) =>
-                `translate(0,${25 + i * 28})`
+            (d, i) => `translate(0,${25 + i * 28})`
         );
 
     items.append("circle")
@@ -2172,11 +2087,10 @@ function createLegend() {
 
 }
 
-
 /* =====================================================
    SCROLLY SCENES
 
-   Each scene can independently control:
+   Each scene independently controls:
    X, Y and relationship type.
 ===================================================== */
 
@@ -2223,7 +2137,6 @@ const scenes = {
     }
 
 };
-
 
 /* =====================================================
    APPLY SCENE
@@ -2279,7 +2192,6 @@ function applyScene(name, animate = true) {
     updateChart(animate);
 
 }
-
 
 /* =====================================================
    SCROLL OBSERVER
@@ -2350,7 +2262,6 @@ function createScrollObserver() {
     }
 
 }
-
 
 /* =====================================================
    STATUS
