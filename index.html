@@ -382,7 +382,7 @@ input:focus-visible {
 .relationship-link {
     fill: none;
     stroke: #425563;
-    stroke-width: 2.5px;
+    stroke-width: 1.5px;
     stroke-linecap: round;
     stroke-linejoin: round;
     pointer-events: stroke;
@@ -422,7 +422,7 @@ input:focus-visible {
 
     paint-order: stroke;
     stroke: white;
-    stroke-width: 2px;
+    : 2px;
     stroke-linejoin: round;
 }
 
@@ -1941,7 +1941,7 @@ function updateRelationships(duration) {
         .transition()
         .duration(duration)
         .attr("d", createRelationshipPath)
-        .attr("stroke-width", 2.5)
+        .attr("stroke-width", 1.5)
         .style(
             "stroke-opacity",
             d => relationshipOpacity(d)
