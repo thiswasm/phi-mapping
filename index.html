@@ -4931,22 +4931,23 @@ function hideOrganisation() {
 
 function refreshHighlights() {
 
-    bubbleLayer
-        .selectAll(".bubble")
-        .style(
-            "opacity",
-            d => bubbleOpacity(d)
-        );
+ bubbleLayer
+ .selectAll(".bubble")
+ .interrupt()
+ .style(
+ "opacity",
+ d => bubbleOpacity(d)
+ );
 
-    linkLayer
-        .selectAll(".relationship-link")
-        .style(
-            "stroke-opacity",
-            d => relationshipOpacity(d)
-        );
+ linkLayer
+ .selectAll(".relationship-link")
+ .interrupt()
+ .style(
+ "stroke-opacity",
+ d => relationshipOpacity(d)
+ );
 
 }
-
 /* =====================================================
    SCROLLY SCENES
 ===================================================== */
