@@ -534,7 +534,78 @@ input:focus-visible {
 </head>
 
 <body>
+/* =====================================================
+   EXPANDABLE GEOGRAPHY FILTER
+===================================================== */
 
+.geography-panel {
+  margin-bottom: 10px;
+  background: var(--panel);
+  border: 1px solid var(--grid);
+}
+
+.geography-heading {
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.geography-heading:hover {
+  background: #e2e8eb;
+}
+
+.geography-heading:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+#geographyCount {
+  margin-left: 8px;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.geography-content {
+  padding: 0 16px 16px;
+}
+
+.geography-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+#geographyFilters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.geography-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.geography-filter input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+
+  #geographyFilters {
+    grid-template-columns: 1fr;
+  }
+
+}
 <!-- =====================================================
      DRAFT BANNER
 ===================================================== -->
@@ -639,7 +710,44 @@ input:focus-visible {
       <div id="organisationFilters"></div>
 
     </div>
+<!-- =====================================================
+     GEOGRAPHY FILTER
+===================================================== -->
 
+<details class="geography-panel" id="geographyPanel">
+
+  <summary class="geography-heading">
+    Geography
+    <span id="geographyCount"></span>
+  </summary>
+
+  <div class="geography-content">
+
+    <div class="geography-actions">
+
+      <button
+        type="button"
+        id="selectAllGeographies"
+        class="legend-button"
+      >
+        Select all
+      </button>
+
+      <button
+        type="button"
+        id="clearAllGeographies"
+        class="legend-button"
+      >
+        Clear all
+      </button>
+
+    </div>
+
+    <div id="geographyFilters"></div>
+
+  </div>
+
+</details>
     <!-- CHART -->
 
     <div class="chart-shell">
@@ -925,7 +1033,9 @@ const state = {
 
   selectedOrganisation: null,
 
-  visibleTypes: new Set()
+  visibleTypes: new Set(),
+
+  visibleGeographies: new Set()
 
 };
 
@@ -936,6 +1046,7 @@ const state = {
 let organisations = [];
 let relationships = [];
 let organisationTypes = [];
+let geographies = [];   
 let currentData = [];
 
 let positions = new Map();
@@ -1245,6 +1356,19 @@ Promise.all([
   ).sort(d3.ascending);
 
   state.visibleTypes = new Set(organisationTypes);
+   /* =====================================================
+   EXTRACT UNIQUE GEOGRAPHIES
+===================================================== */
+
+geographies = Array.from(
+  new Set(
+    organisations
+      .map(d => d.geography)
+      .filter(Boolean)
+  )
+).sort(d3.ascending);
+
+state.visibleGeographies = new Set(geographies);
 
   validateRelationships();
 
@@ -1253,6 +1377,8 @@ Promise.all([
   createRelationshipSelector();
 
   createLegend();
+
+  createGeographyFilters();
 
   createScrollObserver();
 
@@ -1554,7 +1680,130 @@ function updateLegendCheckboxes() {
     );
 
 }
+/* =====================================================
+   CREATE GEOGRAPHY FILTERS
+===================================================== */
 
+function createGeographyFilters() {
+
+  const container = d3.select("#geographyFilters");
+
+  const items = container
+    .selectAll(".geography-filter")
+    .data(geographies)
+    .join("label")
+    .attr("class", "geography-filter");
+
+  items.selectAll("*").remove();
+
+  /* Checkbox */
+
+  items.append("input")
+    .attr("type", "checkbox")
+    .property(
+      "checked",
+      d => state.visibleGeographies.has(d)
+    )
+    .on("change", function(event, geography) {
+
+      if (this.checked) {
+
+        state.visibleGeographies.add(geography);
+
+      } else {
+
+        state.visibleGeographies.delete(geography);
+
+      }
+
+      state.selectedOrganisation = null;
+
+      hideTooltip();
+
+      updateGeographyCount();
+
+      updateChart(false);
+
+    });
+
+  /* Geography label */
+
+  items.append("span")
+    .text(d => d);
+
+  /* Select all */
+
+  d3.select("#selectAllGeographies")
+    .on("click", function() {
+
+      state.visibleGeographies =
+        new Set(geographies);
+
+      updateGeographyCheckboxes();
+
+      updateGeographyCount();
+
+      state.selectedOrganisation = null;
+
+      hideTooltip();
+
+      updateChart(false);
+
+    });
+
+  /* Clear all */
+
+  d3.select("#clearAllGeographies")
+    .on("click", function() {
+
+      state.visibleGeographies = new Set();
+
+      updateGeographyCheckboxes();
+
+      updateGeographyCount();
+
+      state.selectedOrganisation = null;
+
+      hideTooltip();
+
+      updateChart(false);
+
+    });
+
+  updateGeographyCount();
+
+}
+
+/* =====================================================
+   UPDATE GEOGRAPHY CHECKBOXES
+===================================================== */
+
+function updateGeographyCheckboxes() {
+
+  d3.select("#geographyFilters")
+    .selectAll(".geography-filter")
+    .select("input[type='checkbox']")
+    .property(
+      "checked",
+      d => state.visibleGeographies.has(d)
+    );
+
+}
+
+/* =====================================================
+   UPDATE GEOGRAPHY COUNT
+===================================================== */
+
+function updateGeographyCount() {
+
+  const selected = state.visibleGeographies.size;
+
+  const total = geographies.length;
+
+  d3.select("#geographyCount")
+    .text(`(${selected} of ${total} selected)`);
+
+}
 /* =====================================================
    VISIBLE RELATIONSHIPS
 ===================================================== */
@@ -1641,15 +1890,17 @@ function bubbleRadius(d) {
 
 function updateChart(animate = true) {
 
-  currentData = organisations.filter(d =>
+currentData = organisations.filter(d =>
 
-    Number.isFinite(d[state.x]) &&
+  Number.isFinite(d[state.x]) &&
 
-    Number.isFinite(d[state.y]) &&
+  Number.isFinite(d[state.y]) &&
 
-    state.visibleTypes.has(d.organisationType)
+  state.visibleTypes.has(d.organisationType) &&
 
-  );
+  state.visibleGeographies.has(d.geography)
+
+);
 
   xScale = createAxisScale(
     state.x,
