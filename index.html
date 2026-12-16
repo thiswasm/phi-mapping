@@ -2,8 +2,9 @@
 <html lang="en">
 
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>PHI Organisation Map</title>
 
@@ -16,28 +17,43 @@
 ===================================================== */
 
 :root {
-  --text: #212b32;
-  --secondary: #425563;
-  --axis: #768692;
-  --grid: #d8dde0;
-  --background: #ffffff;
-  --panel: #f0f4f5;
-  --focus: #ffdd00;
+    --text: #212b32;
+    --secondary: #425563;
+    --axis: #768692;
+    --grid: #d8dde0;
+    --panel: #f0f4f5;
+    --focus: #ffdd00;
+    --banner-height: 52px;
 }
 
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  color: var(--text);
-  background: var(--background);
+    margin: 0;
+    font: 16px/1.5 Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: #ffffff;
+}
+
+button,
+select,
+input {
+    font: inherit;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+.bubble:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
 }
 
 /* =====================================================
@@ -45,17 +61,18 @@ body {
 ===================================================== */
 
 .draft-banner {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  width: 100%;
-  padding: 12px 20px;
-  background: #fff2cc;
-  color: #212b32;
-  border-bottom: 3px solid #d4a017;
-  text-align: center;
-  font-size: 15px;
-  font-weight: 700;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: #fff2cc;
+    border-bottom: 3px solid #d4a017;
+
+    text-align: center;
+    padding: 12px 18px;
+
+    font-size: 15px;
+    font-weight: 700;
 }
 
 /* =====================================================
@@ -63,186 +80,161 @@ body {
 ===================================================== */
 
 header {
-  max-width: 1200px;
-  margin: auto;
-  padding: 40px 24px 24px;
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 24px 24px;
 }
 
 header h1 {
-  margin: 0 0 12px;
-  font-size: clamp(30px, 5vw, 48px);
-  line-height: 1.1;
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.1;
+    margin: 0 0 12px;
 }
 
 header p {
-  max-width: 800px;
-  margin: 0;
-  color: var(--secondary);
-  font-size: 17px;
-  line-height: 1.5;
+    max-width: 800px;
+    color: var(--secondary);
+    margin: 0;
 }
 
 /* =====================================================
-   CONTROLS
+   EXPANDABLE EXPLORATION PANEL
 ===================================================== */
 
-.controls {
-  max-width: 1200px;
-  margin: 0 auto 24px;
-  padding: 20px 24px;
-  background: var(--panel);
+.options {
+    max-width: 1200px;
+    margin: 0 auto 20px;
+
+    background: var(--panel);
+    border: 1px solid var(--grid);
 }
 
+.options > summary {
+    cursor: pointer;
+    padding: 13px 18px;
+    font-weight: 700;
+}
+
+.options-body {
+    padding: 8px 18px 20px;
+}
+
+/* =====================================================
+   NARRATIVE / EXPLORATION MODE
+===================================================== */
+
+.mode-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.mode-badge {
+    font-weight: 700;
+    color: #005eb8;
+}
+
+.mode-row button,
+.small-button {
+    border: 1px solid var(--axis);
+    background: white;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.mode-row button[hidden] {
+    display: none;
+}
+
+/* =====================================================
+   AXIS AND RELATIONSHIP CONTROLS
+===================================================== */
+
 .controls-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
 }
 
 .control {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
 .control label {
-  font-weight: 700;
+    font-weight: 700;
 }
 
-select {
-  width: 100%;
-  min-height: 44px;
-  padding: 8px 10px;
-  border: 2px solid var(--secondary);
-  background: white;
-  color: var(--text);
-  font: inherit;
-}
+.control select {
+    width: 100%;
+    min-height: 44px;
+    padding: 7px;
 
-select:focus-visible,
-button:focus-visible,
-input:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
+    border: 2px solid var(--secondary);
+    background: white;
 }
 
 /* =====================================================
-   SCROLLYTELLING LAYOUT
+   FILTER PANELS
 ===================================================== */
 
-.scrolly {
-  max-width: 1450px;
-  margin: auto;
-  padding: 0 24px;
-
-  display: grid;
-
-  grid-template-columns:
-    minmax(0, 1.65fr)
-    minmax(280px, 0.7fr);
-
-  gap: 32px;
-  align-items: start;
+.filter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 18px;
 }
 
-.graphic-column {
-  position: sticky;
-  top: 70px;
-  align-self: start;
-  min-width: 0;
+.filter-panel {
+    border: 1px solid var(--grid);
+    padding: 12px;
+    background: #ffffff;
+    min-width: 0;
 }
 
-.chart-shell {
-  position: relative;
-  width: 100%;
-  background: white;
-  border: 1px solid var(--grid);
+.filter-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
 }
 
-#chart svg {
-  display: block;
-  width: 100%;
-  height: auto;
+.filter-actions {
+    display: flex;
+    gap: 6px;
 }
 
-.chart-status {
-  min-height: 25px;
-  margin: 8px 0;
-  color: var(--secondary);
-  font-size: 13px;
+.filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin-top: 12px;
 }
 
-/* =====================================================
-   ORGANISATION LEGEND
-===================================================== */
-
-.organisation-legend {
-  padding: 12px 16px;
-  margin-bottom: 10px;
-  background: var(--panel);
-  border: 1px solid var(--grid);
+.filter-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
 }
 
-.legend-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
+.filter-item label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
 }
 
-.legend-heading {
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.legend-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.legend-button {
-  padding: 5px 10px;
-  background: white;
-  border: 1px solid var(--axis);
-  border-radius: 3px;
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.legend-button:hover {
-  background: #e2e8eb;
-}
-
-#organisationFilters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 20px;
-  margin-top: 12px;
-}
-
-.legend-filter {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-.legend-checkbox-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  cursor: pointer;
-}
-
-.legend-checkbox-label input {
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  cursor: pointer;
+.filter-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
 }
 
 /* =====================================================
@@ -250,38 +242,90 @@ input:focus-visible {
 ===================================================== */
 
 .legend-colour {
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  min-width: 18px;
-  min-height: 18px;
+    width: 18px;
+    height: 18px;
 
-  padding: 0;
-  margin: 0;
+    padding: 0;
 
-  border: 1px solid #768692;
-  border-radius: 0;
+    border: 1px solid var(--axis);
+    border-radius: 0;
 
-  background: none;
-  cursor: pointer;
-  flex-shrink: 0;
+    cursor: pointer;
+    background: none;
 
-  appearance: none;
-  -webkit-appearance: none;
+    appearance: none;
+    -webkit-appearance: none;
 }
 
 .legend-colour::-webkit-color-swatch-wrapper {
-  padding: 0;
+    padding: 0;
 }
 
 .legend-colour::-webkit-color-swatch {
-  border: none;
-  border-radius: 0;
+    border: 0;
 }
 
 .legend-colour::-moz-color-swatch {
-  border: none;
-  border-radius: 0;
+    border: 0;
+}
+
+/* =====================================================
+   GEOGRAPHY FILTER
+===================================================== */
+
+.filter-panel details > summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.filter-count {
+    font-size: 12px;
+    color: var(--secondary);
+    font-weight: 400;
+}
+
+/* =====================================================
+   SCROLLYTELLING LAYOUT
+===================================================== */
+
+.scrolly {
+    max-width: 1450px;
+    margin: auto;
+    padding: 0 24px;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.65fr)
+        minmax(280px, 0.7fr);
+
+    gap: 32px;
+    align-items: start;
+}
+
+.graphic-column {
+    position: sticky;
+    top: calc(var(--banner-height) + 12px);
+    min-width: 0;
+}
+
+.chart-shell {
+    position: relative;
+    border: 1px solid var(--grid);
+    background: white;
+}
+
+#chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.chart-status {
+    font-size: 13px;
+    color: var(--secondary);
+    margin: 8px 0;
+    min-height: 24px;
 }
 
 /* =====================================================
@@ -289,43 +333,45 @@ input:focus-visible {
 ===================================================== */
 
 .steps {
-  padding-bottom: 50vh;
-  min-width: 0;
+    min-width: 0;
+    padding-bottom: 50vh;
 }
 
 .step {
-  min-height: 80vh;
-  display: flex;
-  align-items: center;
-  opacity: 0.32;
-  transition: opacity 250ms ease;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+
+    opacity: 0.32;
+    transition: opacity 250ms;
 }
 
 .step.active {
-  opacity: 1;
+    opacity: 1;
 }
 
 .step-content {
-  width: 100%;
-  padding: 24px;
-  border-left: 6px solid transparent;
-  background: white;
-  box-shadow: 0 2px 14px rgba(33,43,50,0.14);
+    width: 100%;
+    padding: 24px;
+
+    background: white;
+    border-left: 6px solid transparent;
+
+    box-shadow: 0 2px 14px #212b3224;
 }
 
 .step.active .step-content {
-  border-color: #007f3b;
+    border-color: #007f3b;
 }
 
 .step h2 {
-  margin: 0 0 10px;
-  line-height: 1.2;
+    margin: 0 0 10px;
+    line-height: 1.2;
 }
 
 .step p {
-  margin: 0;
-  color: var(--secondary);
-  line-height: 1.5;
+    margin: 0;
+    color: var(--secondary);
 }
 
 /* =====================================================
@@ -333,28 +379,28 @@ input:focus-visible {
 ===================================================== */
 
 .axis text {
-  fill: var(--secondary);
-  font-size: 12px;
+    fill: var(--secondary);
+    font-size: 12px;
 }
 
 .axis path,
 .axis line {
-  stroke: var(--axis);
+    stroke: var(--axis);
 }
 
 .grid line {
-  stroke: var(--grid);
-  opacity: 0.55;
+    stroke: var(--grid);
+    opacity: 0.55;
 }
 
 .grid path {
-  display: none;
+    display: none;
 }
 
 .axis-title {
-  fill: var(--text);
-  font-size: 14px;
-  font-weight: 700;
+    fill: var(--text);
+    font-size: 14px;
+    font-weight: 700;
 }
 
 /* =====================================================
@@ -362,24 +408,23 @@ input:focus-visible {
 ===================================================== */
 
 .reference-line {
-  stroke: var(--axis);
-  stroke-width: 1.4px;
-  stroke-dasharray: 5 5;
-  opacity: 0.65;
-  pointer-events: none;
+    stroke: var(--axis);
+    stroke-width: 1.4px;
+    stroke-dasharray: 5 5;
+    opacity: 0.65;
+    pointer-events: none;
 }
 
 /* =====================================================
-   RELATIONSHIP LINKS
+   RELATIONSHIP CONNECTORS
 ===================================================== */
 
 .relationship-link {
-  fill: none;
-  stroke: #425563;
-  stroke-width: 1.5px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  pointer-events: stroke;
+    fill: none;
+    stroke: #425563;
+    stroke-width: 1.5px;
+    stroke-linecap: round;
+    pointer-events: stroke;
 }
 
 /* =====================================================
@@ -387,37 +432,35 @@ input:focus-visible {
 ===================================================== */
 
 .bubble {
-  cursor: pointer;
-  stroke: white;
-  stroke-width: 1px;
-  opacity: 0.88;
+    cursor: pointer;
+    stroke: white;
+    stroke-width: 1px;
 }
 
-.bubble:hover,
-.bubble:focus-visible {
-  stroke: #212b32;
-  stroke-width: 4px;
-  outline: none;
+.bubble:focus-visible,
+.bubble:hover {
+    stroke: #212b32;
+    stroke-width: 4px;
 }
 
 /* =====================================================
-   LABELS
+   BUBBLE LABELS
 ===================================================== */
 
 .bubble-label {
-  fill: var(--text);
-  font-size: 11px;
-  font-weight: 700;
+    fill: var(--text);
+    font-size: 11px;
+    font-weight: 700;
 
-  text-anchor: middle;
-  dominant-baseline: middle;
+    text-anchor: middle;
+    dominant-baseline: middle;
 
-  pointer-events: none;
+    pointer-events: none;
 
-  paint-order: stroke;
-  stroke: white;
-  stroke-width: 2px;
-  stroke-linejoin: round;
+    paint-order: stroke;
+    stroke: white;
+    stroke-width: 2px;
+    stroke-linejoin: round;
 }
 
 /* =====================================================
@@ -425,50 +468,48 @@ input:focus-visible {
 ===================================================== */
 
 .tooltip {
-  position: absolute;
-  z-index: 20;
+    position: absolute;
+    z-index: 20;
 
-  width: min(290px, calc(100% - 24px));
-  max-height: 80vh;
-  overflow-y: auto;
+    width: min(290px, calc(100% - 24px));
+    max-height: 80vh;
+    overflow: auto;
 
-  padding: 14px;
+    padding: 14px;
+    background: white;
 
-  background: white;
-  border-left: 5px solid #007f3b;
+    border-left: 5px solid #007f3b;
+    box-shadow: 0 3px 18px #212b3240;
 
-  box-shadow: 0 3px 18px rgba(33,43,50,0.25);
-
-  opacity: 0;
-  pointer-events: none;
+    opacity: 0;
+    pointer-events: none;
 }
 
 .tooltip.visible {
-  opacity: 1;
+    opacity: 1;
 }
 
 .tooltip-title {
-  margin-bottom: 4px;
-  font-weight: 700;
-  font-size: 16px;
+    font-weight: 700;
 }
 
 .tooltip-type {
-  margin-bottom: 10px;
-  color: var(--secondary);
-  font-size: 13px;
+    color: var(--secondary);
+    font-size: 13px;
+    margin: 4px 0 10px;
 }
 
 .tooltip-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 5px;
-  font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+
+    font-size: 13px;
+    margin-top: 5px;
 }
 
-.tooltip-row span:first-child {
-  color: var(--secondary);
+.tooltip-row span {
+    color: var(--secondary);
 }
 
 /* =====================================================
@@ -477,142 +518,65 @@ input:focus-visible {
 
 @media (max-width: 900px) {
 
-  .scrolly {
-    display: block;
-    padding: 0 12px;
-  }
+    .scrolly {
+        display: block;
+        padding: 0 12px;
+    }
 
-  .graphic-column {
-    top: 70px;
-    z-index: 2;
-    background: white;
-  }
+    .graphic-column {
+        position: relative;
+        top: auto;
+    }
 
-  .steps {
-    position: relative;
-    z-index: 3;
-  }
+    .steps {
+        padding-bottom: 15vh;
+    }
 
-  .step {
-    min-height: 80vh;
-    align-items: flex-end;
-    padding-bottom: 30px;
-  }
+    .step {
+        min-height: 60vh;
+        align-items: center;
+    }
 
-  .step-content {
-    background: rgba(255,255,255,0.96);
-  }
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 600px) {
 
-  .controls-grid {
-    grid-template-columns: 1fr;
-  }
+    .controls-grid {
+        grid-template-columns: 1fr;
+    }
 
-  .bubble-label {
-    display: none;
-  }
-
-  #organisationFilters {
-    gap: 10px 14px;
-  }
+    .bubble-label {
+        display: none;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-  html {
-    scroll-behavior: auto;
-  }
+    html {
+        scroll-behavior: auto;
+    }
 
-  .step {
-    transition: none;
-  }
+    .step {
+        transition: none;
+    }
 }
 
 </style>
+
 </head>
 
 <body>
-/* =====================================================
-   EXPANDABLE GEOGRAPHY FILTER
-===================================================== */
 
-.geography-panel {
-  margin-bottom: 10px;
-  background: var(--panel);
-  border: 1px solid var(--grid);
-}
-
-.geography-heading {
-  padding: 14px 16px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.geography-heading:hover {
-  background: #e2e8eb;
-}
-
-.geography-heading:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
-
-#geographyCount {
-  margin-left: 8px;
-  color: var(--secondary);
-  font-size: 12px;
-  font-weight: 400;
-}
-
-.geography-content {
-  padding: 0 16px 16px;
-}
-
-.geography-actions {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
-#geographyFilters {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.geography-filter {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.geography-filter input {
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  flex-shrink: 0;
-  cursor: pointer;
-}
-
-@media (max-width: 600px) {
-
-  #geographyFilters {
-    grid-template-columns: 1fr;
-  }
-
-}
 <!-- =====================================================
      DRAFT BANNER
 ===================================================== -->
 
 <div class="draft-banner" role="note">
-  Please note, this visualisation is a draft and not for circulation.
-  The data used is illustrative only.
+    Please note, this visualisation is a draft and not for circulation.
+    The data used is illustrative only.
 </div>
 
 <!-- =====================================================
@@ -621,47 +585,194 @@ input:focus-visible {
 
 <header>
 
-  <h1>Public health intelligence organisation map</h1>
+    <h1>
+        Public health intelligence organisation map
+    </h1>
 
-  <p>
-    Explore the characteristics of organisations across the
-    public health intelligence system.
+    <p>
+        Explore the characteristics of organisations across the
+        public health intelligence system.
 
-    Position represents selected characteristics,
-    bubble area represents organisation size,
-    and colour represents organisation type.
-
-    Relationships can be explored using the third selector.
-  </p>
+        Position represents selected characteristics,
+        bubble area represents organisation size,
+        and colour represents organisation type.
+    </p>
 
 </header>
 
 <!-- =====================================================
-     CONTROLS
+     EXPANDABLE OPTIONS PANEL
 ===================================================== -->
 
-<section class="controls" aria-label="Chart controls">
+<details class="options" id="explorationPanel">
 
-  <div class="controls-grid">
+    <summary>
+        Explore the data: options and filters
+    </summary>
 
-    <div class="control">
-      <label for="xSelect">X axis</label>
-      <select id="xSelect"></select>
+    <div class="options-body">
+
+        <!-- MODE INDICATOR -->
+
+        <div class="mode-row">
+
+            <span
+                id="modeBadge"
+                class="mode-badge"
+                aria-live="polite"
+            >
+                Narrative mode
+            </span>
+
+            <button
+                type="button"
+                id="returnNarrative"
+                hidden
+            >
+                Return to narrative
+            </button>
+
+            <span id="modeHelp">
+                Opening this panel does not pause the story.
+                Changing a control does.
+            </span>
+
+        </div>
+
+        <!-- AXIS AND RELATIONSHIP CONTROLS -->
+
+        <div class="controls-grid">
+
+            <div class="control">
+
+                <label for="xSelect">
+                    X axis
+                </label>
+
+                <select id="xSelect"></select>
+
+            </div>
+
+            <div class="control">
+
+                <label for="ySelect">
+                    Y axis
+                </label>
+
+                <select id="ySelect"></select>
+
+            </div>
+
+            <div class="control">
+
+                <label for="relationshipSelect">
+                    Relationship type
+                </label>
+
+                <select id="relationshipSelect"></select>
+
+            </div>
+
+        </div>
+
+        <!-- FILTERS -->
+
+        <div class="filter-grid">
+
+            <!-- ORGANISATION TYPE -->
+
+            <section
+                class="filter-panel"
+                aria-label="Organisation type filters"
+            >
+
+                <div class="filter-header">
+
+                    <strong>
+                        Organisation type
+                    </strong>
+
+                    <div class="filter-actions">
+
+                        <button
+                            type="button"
+                            class="small-button"
+                            id="selectAllTypes"
+                        >
+                            Select all
+                        </button>
+
+                        <button
+                            type="button"
+                            class="small-button"
+                            id="clearAllTypes"
+                        >
+                            Clear all
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div
+                    class="filter-list"
+                    id="organisationFilters"
+                ></div>
+
+            </section>
+
+            <!-- GEOGRAPHY -->
+
+            <section class="filter-panel">
+
+                <details id="geographyPanel">
+
+                    <summary>
+                        Geography
+
+                        <span
+                            class="filter-count"
+                            id="geographyCount"
+                        ></span>
+                    </summary>
+
+                    <div
+                        class="filter-actions"
+                        style="margin-top:12px"
+                    >
+
+                        <button
+                            type="button"
+                            class="small-button"
+                            id="selectAllGeographies"
+                        >
+                            Select all
+                        </button>
+
+                        <button
+                            type="button"
+                            class="small-button"
+                            id="clearAllGeographies"
+                        >
+                            Clear all
+                        </button>
+
+                    </div>
+
+                    <div
+                        class="filter-list"
+                        id="geographyFilters"
+                    ></div>
+
+                </details>
+
+            </section>
+
+        </div>
+
     </div>
 
-    <div class="control">
-      <label for="ySelect">Y axis</label>
-      <select id="ySelect"></select>
-    </div>
-
-    <div class="control">
-      <label for="relationshipSelect">Relationship type</label>
-      <select id="relationshipSelect"></select>
-    </div>
-
-  </div>
-
-</section>
+</details>
 
 <!-- =====================================================
      SCROLLYTELLING
@@ -669,287 +780,263 @@ input:focus-visible {
 
 <main class="scrolly">
 
-  <div class="graphic-column">
+    <!-- STICKY CHART -->
 
-    <!-- INTERACTIVE LEGEND -->
+    <div class="graphic-column">
 
-    <div
-      id="organisationLegend"
-      class="organisation-legend"
-      aria-label="Filter by organisation type"
-    >
+        <div class="chart-shell">
 
-      <div class="legend-header">
+            <div id="chart"></div>
 
-        <span class="legend-heading">
-          Organisation type
-        </span>
-
-        <div class="legend-actions">
-
-          <button
-            type="button"
-            id="selectAllTypes"
-            class="legend-button"
-          >
-            Select all
-          </button>
-
-          <button
-            type="button"
-            id="clearAllTypes"
-            class="legend-button"
-          >
-            Clear all
-          </button>
+            <div
+                id="tooltip"
+                class="tooltip"
+                role="tooltip"
+                aria-hidden="true"
+            ></div>
 
         </div>
 
-      </div>
-
-      <div id="organisationFilters"></div>
-
-    </div>
-<!-- =====================================================
-     GEOGRAPHY FILTER
-===================================================== -->
-
-<details class="geography-panel" id="geographyPanel">
-
-  <summary class="geography-heading">
-    Geography
-    <span id="geographyCount"></span>
-  </summary>
-
-  <div class="geography-content">
-
-    <div class="geography-actions">
-
-      <button
-        type="button"
-        id="selectAllGeographies"
-        class="legend-button"
-      >
-        Select all
-      </button>
-
-      <button
-        type="button"
-        id="clearAllGeographies"
-        class="legend-button"
-      >
-        Clear all
-      </button>
+        <p
+            id="chartStatus"
+            class="chart-status"
+            aria-live="polite"
+        >
+            Loading data…
+        </p>
 
     </div>
 
-    <div id="geographyFilters"></div>
+    <!-- NARRATIVE -->
 
-  </div>
+    <div class="steps">
 
-</details>
-    <!-- CHART -->
+        <!-- SCENE 1 -->
 
-    <div class="chart-shell">
+        <section
+            class="step"
+            data-scene="capability"
+        >
 
-      <div id="chart"></div>
+            <div class="step-content">
 
-      <div
-        id="tooltip"
-        class="tooltip"
-        role="tooltip"
-        aria-hidden="true"
-      ></div>
+                <h2>
+                    Innovation and capability across public health organisations
+                </h2>
+
+                <p>
+                    Public health organisations occupy different positions
+                    within the wider landscape of capability and innovation.
+
+                    Universities and research-oriented institutions are
+                    typically more strongly optimised for knowledge generation,
+                    methodological development and exploratory innovation,
+                    while national agencies provide specialist technical
+                    expertise, strategic direction and analytical infrastructure.
+
+                    Regional and local organisations are often better positioned
+                    to adapt evidence to population needs, develop partnerships
+                    and implement place-based solutions.
+
+                    <br><br>
+
+                    These differences represent complementary organisational
+                    strengths rather than a simple hierarchy of performance.
+
+                    Understanding how organisations are differently optimised
+                    can help identify opportunities for collaboration,
+                    knowledge exchange and the development of collective
+                    public health intelligence capability.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- SCENE 2 -->
+
+        <section
+            class="step"
+            data-scene="specialism"
+        >
+
+            <div class="step-content">
+
+                <h2>
+                    Public Health Specialism Across Different Organisations
+                </h2>
+
+                <p>
+                    Public health organisations demonstrate different levels
+                    and forms of public health specialism, reflecting their
+                    institutional purpose, statutory responsibilities,
+                    workforce composition and position within the wider
+                    health system.
+
+                    <br><br>
+
+                    Some organisations are specifically established to deliver
+                    public health functions and consequently maintain a high
+                    concentration of specialist public health expertise.
+
+                    Others operate across broader healthcare, government,
+                    academic or community settings, where public health
+                    represents one component of a wider organisational remit.
+
+                    <br><br>
+
+                    Public health specialism should therefore be understood
+                    as the extent to which an organisation's expertise,
+                    workforce and activities are specifically dedicated to
+                    public health, rather than as a measure of its overall
+                    capability or effectiveness.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- SCENE 3 -->
+
+        <section
+            class="step"
+            data-scene="autonomy"
+        >
+
+            <div class="step-content">
+
+                <h2>
+                    Autonomy and Capability Across Public Health Organisations
+                </h2>
+
+                <p>
+                    Public health organisations demonstrate different levels
+                    of autonomy and capability, reflecting their institutional
+                    responsibilities, governance arrangements, resources,
+                    professional expertise and position within the wider
+                    public health system.
+
+                    <br><br>
+
+                    Some organisations possess considerable freedom to determine
+                    their priorities, develop programmes and allocate resources
+                    independently.
+
+                    Others operate within more prescriptive statutory,
+                    political or operational frameworks, where their activities
+                    are shaped by national policy, commissioning arrangements
+                    or organisational accountability.
+
+                    <br><br>
+
+                    Autonomy and capability are related but distinct
+                    characteristics.
+
+                    An organisation may possess substantial technical and
+                    operational capability while having limited freedom to
+                    determine how that capability is deployed.
+
+                    Conversely, an organisation may enjoy considerable
+                    independence but lack the resources or expertise required
+                    to implement its ambitions.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- SCENE 4 -->
+
+        <section
+            class="step"
+            data-scene="network"
+        >
+
+            <div class="step-content">
+
+                <h2>
+                    Relationships across organisations
+                </h2>
+
+                <p>
+                    Public health organisations operate within a complex
+                    and interconnected system, characterised by relationships
+                    that differ in their purpose, direction, strength and
+                    degree of formality.
+
+                    <br><br>
+
+                    These relationships are fundamental to how public health
+                    knowledge is generated, shared and translated into action.
+
+                    No single organisation possesses all the expertise,
+                    resources, authority or capabilities required to address
+                    population health challenges independently.
+
+                    <br><br>
+
+                    Some relationships are established through statutory
+                    responsibilities, governance arrangements and formal
+                    accountability structures, while others emerge through
+                    professional networks, research collaborations,
+                    commissioning arrangements, shared priorities and
+                    the exchange of information.
+
+                    <br><br>
+
+                    Understanding organisational relationships is essential
+                    to understanding how public health capability is
+                    distributed, connected and mobilised across the wider
+                    system.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- SCENE 5 -->
+
+        <section
+            class="step"
+            data-scene="explore"
+        >
+
+            <div class="step-content">
+
+                <h2>
+                    Explore the system
+                </h2>
+
+                <p>
+                    Open the options panel to change axes,
+                    relationship types, organisation visibility,
+                    geography and colours.
+
+                    Changing a control pauses the narrative.
+
+                    Select Return to narrative to resume
+                    the guided story.
+                </p>
+
+            </div>
+
+        </section>
 
     </div>
-
-    <p
-      id="chartStatus"
-      class="chart-status"
-      aria-live="polite"
-    ></p>
-
-  </div>
-
-  <!-- NARRATIVE STEPS -->
-
-  <div class="steps">
-
-    <section class="step" data-scene="capability">
-
-      <div class="step-content">
-
-        <h2>
-          Innovation and capability across public health organisations
-        </h2>
-
-        <p>
-          Public health organisations occupy different positions within
-          the wider landscape of capability and innovation. Universities
-          and research-oriented institutions are typically more strongly
-          optimised for knowledge generation, methodological development
-          and exploratory innovation, while national agencies provide
-          specialist technical expertise, strategic direction and
-          analytical infrastructure. Regional and local organisations
-          are often better positioned to adapt evidence to population
-          needs, develop partnerships and implement place-based solutions.
-          Healthcare organisations contribute substantial clinical and
-          operational capability, with innovation frequently emerging
-          through service improvement and applied research.
-          <br><br>
-          These differences represent complementary organisational
-          strengths rather than a simple hierarchy of performance.
-          Understanding how organisations are differently optimised
-          can help identify opportunities for collaboration, knowledge
-          exchange and the development of collective public health
-          intelligence capability.
-        </p>
-
-      </div>
-
-    </section>
-
-    <section class="step" data-scene="specialism">
-
-      <div class="step-content">
-
-        <h2>
-          Public Health Specialism Across Different Organisations
-        </h2>
-
-        <p>
-          Public health organisations demonstrate different levels
-          and forms of public health specialism, reflecting their
-          institutional purpose, statutory responsibilities, workforce
-          composition and position within the wider health system.
-          <br><br>
-          Some organisations are specifically established to deliver
-          public health functions and consequently maintain a high
-          concentration of specialist public health expertise.
-          Others operate across broader healthcare, government,
-          academic or community settings, where public health
-          represents one component of a wider organisational remit.
-          <br><br>
-          Public health specialism should therefore be understood
-          as the extent to which an organisation's expertise,
-          workforce and activities are specifically dedicated to
-          public health, rather than as a measure of its overall
-          capability or effectiveness.
-        </p>
-
-      </div>
-
-    </section>
-
-    <section class="step" data-scene="autonomy">
-
-      <div class="step-content">
-
-        <h2>
-          Autonomy and Capability Across Public Health Organisations
-        </h2>
-
-        <p>
-          Public health organisations demonstrate different levels
-          of autonomy and capability, reflecting their institutional
-          responsibilities, governance arrangements, resources,
-          professional expertise and position within the wider
-          public health system.
-          <br><br>
-          Some organisations possess considerable freedom to determine
-          their priorities, develop programmes and allocate resources
-          independently. Others operate within more prescriptive
-          statutory, political or operational frameworks, where their
-          activities are shaped by national policy, commissioning
-          arrangements or organisational accountability.
-          <br><br>
-          Similarly, organisational capability varies according to
-          the availability of specialist expertise, financial resources,
-          analytical infrastructure, leadership and the ability to
-          translate knowledge into effective action.
-          <br><br>
-          Autonomy and capability are related but distinct
-          characteristics. An organisation may possess substantial
-          technical and operational capability while having limited
-          freedom to determine how that capability is deployed.
-          Conversely, an organisation may enjoy considerable
-          independence but lack the resources or expertise required
-          to implement its ambitions.
-        </p>
-
-      </div>
-
-    </section>
-
-    <section class="step" data-scene="network">
-
-      <div class="step-content">
-
-        <h2>Relationships across organisations</h2>
-
-        <p>
-          Public health organisations operate within a complex and
-          interconnected system, characterised by relationships that
-          differ in their purpose, direction, strength and degree
-          of formality.
-          <br><br>
-          These relationships are fundamental to how public health
-          knowledge is generated, shared and translated into action.
-          No single organisation possesses all the expertise,
-          resources, authority or capabilities required to address
-          population health challenges independently.
-          <br><br>
-          Some relationships are established through statutory
-          responsibilities, governance arrangements and formal
-          accountability structures, while others emerge through
-          professional networks, research collaborations,
-          commissioning arrangements, shared priorities and the
-          exchange of information.
-          <br><br>
-          The nature of these relationships often reflects the
-          different roles organisations occupy within the
-          public health system.
-          <br><br>
-          Understanding organisational relationships is therefore
-          essential to understanding how public health capability
-          is distributed, connected and mobilised across the
-          wider system.
-        </p>
-
-      </div>
-
-    </section>
-
-    <section class="step" data-scene="explore">
-
-      <div class="step-content">
-
-        <h2>Explore the system</h2>
-
-        <p>
-          Use the dropdown menus and organisation-type filters
-          to explore the system.
-          <br><br>
-          Click the coloured squares to customise the colours
-          used for each organisation type.
-        </p>
-
-      </div>
-
-    </section>
-
-  </div>
 
 </main>
 
 <script>
 
+'use strict';
+
 /* =====================================================
    DATA FILES
 ===================================================== */
 
-const organisationsURL = "data/organisations.csv";
-const relationshipsURL = "data/relationships.csv";
+const organisationsURL = 'data/organisations.csv';
+
+const relationshipsURL = 'data/relationships.csv';
 
 /* =====================================================
    DIMENSIONS
@@ -959,10 +1046,10 @@ const width = 1000;
 const height = 700;
 
 const margin = {
-  top: 55,
-  right: 85,
-  bottom: 75,
-  left: 85
+    top: 55,
+    right: 85,
+    bottom: 75,
+    left: 85
 };
 
 /* =====================================================
@@ -971,71 +1058,77 @@ const margin = {
 
 const axisMeasures = [
 
-  {
-    key: "PHI_Capacity",
-    label: "PHI capacity",
-    scaleType: "count"
-  },
+    {
+        key: 'PHI_Capacity',
+        label: 'PHI capacity',
+        scaleType: 'count'
+    },
 
-  {
-    key: "Capability",
-    label: "Capability",
-    scaleType: "score"
-  },
+    {
+        key: 'Capability',
+        label: 'Capability',
+        scaleType: 'score'
+    },
 
-  {
-    key: "PH_Specialised",
-    label: "Public health specialised",
-    scaleType: "score"
-  },
+    {
+        key: 'PH_Specialised',
+        label: 'Public health specialised',
+        scaleType: 'score'
+    },
 
-  {
-    key: "PH_Intelligence_Specialised",
-    label: "PH intelligence specialised",
-    scaleType: "score"
-  },
+    {
+        key: 'PH_Intelligence_Specialised',
+        label: 'PH intelligence specialised',
+        scaleType: 'score'
+    },
 
-  {
-    key: "Autonomy",
-    label: "Autonomy",
-    scaleType: "score"
-  },
+    {
+        key: 'Autonomy',
+        label: 'Autonomy',
+        scaleType: 'score'
+    },
 
-  {
-    key: "Innovation",
-    label: "Innovation",
-    scaleType: "score"
-  },
+    {
+        key: 'Innovation',
+        label: 'Innovation',
+        scaleType: 'score'
+    },
 
-  {
-    key: "Source_quantity",
-    label: "Source quantity",
-    scaleType: "count"
-  },
+    {
+        key: 'Source_quantity',
+        label: 'Source quantity',
+        scaleType: 'count'
+    },
 
-  {
-    key: "Output_quantity",
-    label: "Output quantity",
-    scaleType: "count"
-  }
+    {
+        key: 'Output_quantity',
+        label: 'Output quantity',
+        scaleType: 'count'
+    }
 
 ];
 
 /* =====================================================
-   STATE
+   APPLICATION STATE
 ===================================================== */
 
 const state = {
 
-  x: "Capability",
-  y: "Innovation",
-  relationship: "None",
+    mode: 'narrative',
 
-  selectedOrganisation: null,
+    activeScene: 'capability',
 
-  visibleTypes: new Set(),
+    x: 'Capability',
 
-  visibleGeographies: new Set()
+    y: 'Innovation',
+
+    relationship: 'None',
+
+    selectedOrganisation: null,
+
+    visibleTypes: new Set(),
+
+    visibleGeographies: new Set()
 
 };
 
@@ -1045,8 +1138,10 @@ const state = {
 
 let organisations = [];
 let relationships = [];
+
 let organisationTypes = [];
-let geographies = [];   
+let geographies = [];
+
 let currentData = [];
 
 let positions = new Map();
@@ -1061,25 +1156,25 @@ let radiusScale;
 
 const colour = d3.scaleOrdinal()
 
-  .domain([
-    "Government",
-    "Local Government",
-    "NHS",
-    "Academic",
-    "Charity",
-    "Other"
-  ])
+    .domain([
+        'Government',
+        'Local Government',
+        'NHS',
+        'Academic',
+        'Charity',
+        'Other'
+    ])
 
-  .range([
-    "#005eb8",  // Government
-    "#00a499",  // Local Government
-    "#007f3b",  // NHS
-    "#4c6272",  // Academic
-    "#ae2573",  // Charity
-    "#768692"   // Other
-  ])
+    .range([
+        '#005eb8',
+        '#00a499',
+        '#007f3b',
+        '#4c6272',
+        '#ae2573',
+        '#768692'
+    ])
 
-  .unknown("#768692");
+    .unknown('#768692');
 
 /* =====================================================
    CUSTOM COLOURS
@@ -1089,18 +1184,7 @@ const customColours = new Map();
 
 function organisationColour(type) {
 
-  return customColours.get(type) || colour(type);
-
-}
-
-function updateBubbleColours() {
-
-  bubbleLayer
-    .selectAll(".bubble")
-    .attr(
-      "fill",
-      d => organisationColour(d.organisationType)
-    );
+    return customColours.get(type) || colour(type);
 
 }
 
@@ -1108,67 +1192,80 @@ function updateBubbleColours() {
    SVG
 ===================================================== */
 
-const svg = d3
-  .select("#chart")
-  .append("svg")
-  .attr("viewBox", `0 0 ${width} ${height}`)
-  .attr("role", "img")
-  .attr(
-    "aria-label",
-    "Organisation capability and relationship map"
-  );
+const svg = d3.select('#chart')
+
+    .append('svg')
+
+    .attr(
+        'viewBox',
+        `0 0 ${width} ${height}`
+    )
+
+    .attr('role', 'img')
+
+    .attr(
+        'aria-label',
+        'Organisation capability and relationship map'
+    );
 
 /* =====================================================
    SVG LAYERS
-
-   Corrected drawing order.
 ===================================================== */
 
-const gridLayer = svg.append("g");
+const gridLayer = svg.append('g');
 
-const axisLayer = svg.append("g");
+const axisLayer = svg.append('g');
 
-const referenceLayer = svg.append("g");
+const referenceLayer = svg.append('g');
 
-const linkLayer = svg.append("g");
+const linkLayer = svg.append('g');
 
-const bubbleLayer = svg.append("g");
+const bubbleLayer = svg.append('g');
 
-const labelLayer = svg.append("g");
+const labelLayer = svg.append('g');
 
 /* =====================================================
    AXIS GROUPS
 ===================================================== */
 
-const xGrid = gridLayer.append("g")
-  .attr("class", "grid");
+const xGrid = gridLayer.append('g')
+    .attr('class', 'grid');
 
-const yGrid = gridLayer.append("g")
-  .attr("class", "grid");
+const yGrid = gridLayer.append('g')
+    .attr('class', 'grid');
 
-const xAxis = axisLayer.append("g")
-  .attr("class", "axis");
+const xAxis = axisLayer.append('g')
+    .attr('class', 'axis');
 
-const yAxis = axisLayer.append("g")
-  .attr("class", "axis");
+const yAxis = axisLayer.append('g')
+    .attr('class', 'axis');
 
-const xTitle = axisLayer.append("text")
-  .attr("class", "axis-title");
+const xTitle = axisLayer.append('text')
+    .attr('class', 'axis-title');
 
-const yTitle = axisLayer.append("text")
-  .attr("class", "axis-title");
+const yTitle = axisLayer.append('text')
+    .attr('class', 'axis-title');
 
 /* =====================================================
    REFERENCE LINES
 ===================================================== */
 
 const verticalReference = referenceLayer
-  .append("line")
-  .attr("class", "reference-line");
+    .append('line')
+    .attr('class', 'reference-line');
 
 const horizontalReference = referenceLayer
-  .append("line")
-  .attr("class", "reference-line");
+    .append('line')
+    .attr('class', 'reference-line');
+
+/* =====================================================
+   RELATIONSHIP STRENGTH OPACITY
+===================================================== */
+
+const strengthOpacity = d3.scaleLinear()
+    .domain([1, 100])
+    .range([0.15, 0.95])
+    .clamp(true);
 
 /* =====================================================
    HELPERS
@@ -1176,65 +1273,57 @@ const horizontalReference = referenceLayer
 
 function toNumber(value) {
 
-  if (
-    value === null ||
-    value === undefined ||
-    String(value).trim() === ""
-  ) {
-    return null;
-  }
+    if (
+        value === null ||
+        value === undefined ||
+        String(value).trim() === ''
+    ) {
+        return null;
+    }
 
-  const number = Number(value);
+    const number = Number(value);
 
-  return Number.isFinite(number)
-    ? number
-    : null;
+    return Number.isFinite(number)
+        ? number
+        : null;
 
 }
 
 function normaliseID(value) {
 
-  const text = String(value ?? "").trim();
+    const text = String(value ?? '').trim();
 
-  if (!text || text.toUpperCase() === "NA") {
-    return "";
-  }
+    if (!text || text.toUpperCase() === 'NA') {
+        return '';
+    }
 
-  if (/^\d+\.0+$/.test(text)) {
-    return text.split(".")[0];
-  }
+    if (/^\d+\.0+$/.test(text)) {
+        return text.split('.')[0];
+    }
 
-  return text;
+    return text;
 
 }
 
 function escapeHTML(value) {
 
-  return String(value ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
+    return String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
 
 }
 
 function formatValue(value) {
 
-  if (!Number.isFinite(value)) {
-    return "Not available";
-  }
+    if (!Number.isFinite(value)) {
+        return 'Not available';
+    }
 
-  return d3.format(",.1f")(value)
-    .replace(/\.0$/, "");
-
-}
-
-function getAxisConfig(field) {
-
-  return axisMeasures.find(
-    d => d.key === field
-  );
+    return d3.format(',.1f')(value)
+        .replace(/\.0$/, '');
 
 }
 
@@ -1244,41 +1333,37 @@ function getAxisConfig(field) {
 
 function parseOrganisation(d) {
 
-  return {
+    return {
 
-    id: normaliseID(d.ID),
+        id: normaliseID(d.ID),
 
-    parent: normaliseID(d.Parent),
+        parent: normaliseID(d.Parent),
 
-    organisation:
-      String(d.Organisation_name ?? "").trim(),
+        organisation:
+            String(d.Organisation_name ?? '').trim(),
 
-    organisationType:
-      String(d.Type ?? "").trim(),
+        organisationType:
+            String(d.Type ?? '').trim(),
 
-    geography:
-      String(d.Geography ?? "").trim(),
+        geography:
+            String(d.Geography ?? '').trim(),
 
-    Size: toNumber(d.Size),
+        Size:
+            toNumber(d.Size),
 
-    PHI_Capacity: toNumber(d.PHI_Capacity),
+        ...Object.fromEntries(
 
-    Capability: toNumber(d.Capability),
+            axisMeasures.map(m => [
 
-    PH_Specialised: toNumber(d.PH_Specialised),
+                m.key,
 
-    PH_Intelligence_Specialised:
-      toNumber(d.PH_Intelligence_Specialised),
+                toNumber(d[m.key])
 
-    Autonomy: toNumber(d.Autonomy),
+            ])
 
-    Innovation: toNumber(d.Innovation),
+        )
 
-    Source_quantity: toNumber(d.Source_quantity),
-
-    Output_quantity: toNumber(d.Output_quantity)
-
-  };
+    };
 
 }
 
@@ -1288,539 +1373,507 @@ function parseOrganisation(d) {
 
 function parseRelationship(d) {
 
-  return {
+    return {
 
-    id:
-      String(d.relationship_id ?? "").trim(),
+        id:
+            String(d.relationship_id ?? '').trim(),
 
-    sourceName:
-      String(d.source_name ?? "").trim(),
+        sourceName:
+            String(d.source_name ?? '').trim(),
 
-    targetName:
-      String(d.target_name ?? "").trim(),
+        targetName:
+            String(d.target_name ?? '').trim(),
 
-    source:
-      normaliseID(d.source_id),
+        source:
+            normaliseID(d.source_id),
 
-    target:
-      normaliseID(d.target_id),
+        target:
+            normaliseID(d.target_id),
 
-    type:
-      String(d.relationship_type ?? "").trim(),
+        type:
+            String(d.relationship_type ?? '').trim(),
 
-    strength:
-      toNumber(d.strength)
+        strength:
+            toNumber(d.strength)
 
-  };
-
-}
-
-/* =====================================================
-   LOAD CSV FILES
-===================================================== */
-
-Promise.all([
-
-  d3.csv(
-    organisationsURL,
-    parseOrganisation
-  ),
-
-  d3.csv(
-    relationshipsURL,
-    parseRelationship
-  )
-
-])
-
-.then(([organisationData, relationshipData]) => {
-
-  organisations = organisationData.filter(d =>
-    d.id &&
-    d.organisation
-  );
-
-  relationships = relationshipData.filter(d =>
-    d.id &&
-    d.source &&
-    d.target &&
-    d.type
-  );
-
-  organisationTypes = Array.from(
-    new Set(
-      organisations
-        .map(d => d.organisationType)
-        .filter(Boolean)
-    )
-  ).sort(d3.ascending);
-
-  state.visibleTypes = new Set(organisationTypes);
-   /* =====================================================
-   EXTRACT UNIQUE GEOGRAPHIES
-===================================================== */
-
-geographies = Array.from(
-  new Set(
-    organisations
-      .map(d => d.geography)
-      .filter(Boolean)
-  )
-).sort(d3.ascending);
-
-state.visibleGeographies = new Set(geographies);
-
-  validateRelationships();
-
-  createControls();
-
-  createRelationshipSelector();
-
-  createLegend();
-
-  createGeographyFilters();
-
-  createScrollObserver();
-
-  applyScene("capability", false);
-
-})
-
-.catch(error => {
-
-  console.error("CSV loading or chart initialisation error:", error);
-
-  d3.select("#chart")
-    .append("p")
-    .style("padding", "20px")
-    .style("color", "#8a1538")
-    .text(
-      "The visualisation could not be initialised. " +
-      "Check the CSV files and browser console."
-    );
-
-});
-
-/* =====================================================
-   VALIDATE RELATIONSHIPS
-===================================================== */
-
-function validateRelationships() {
-
-  const ids = new Set(
-    organisations.map(d => d.id)
-  );
-
-  const invalid = relationships.filter(d =>
-    !ids.has(d.source) ||
-    !ids.has(d.target)
-  );
-
-  if (invalid.length > 0) {
-
-    console.warn(
-      "Relationships with unmatched organisation IDs:",
-      invalid
-    );
-
-  }
-
-  relationships = relationships.filter(d =>
-    ids.has(d.source) &&
-    ids.has(d.target)
-  );
+    };
 
 }
 
 /* =====================================================
-   CREATE X AND Y CONTROLS
+   MODE SWITCHING
 ===================================================== */
 
-function createControls() {
+function updateModeUI() {
 
-  [
-    "#xSelect",
-    "#ySelect"
-  ].forEach(selector => {
+    d3.select('#modeBadge')
+        .text(
+            state.mode === 'narrative'
+                ? 'Narrative mode'
+                : 'Exploration mode active'
+        );
 
-    d3.select(selector)
-      .selectAll("option")
-      .data(axisMeasures)
-      .join("option")
-      .attr("value", d => d.key)
-      .text(d => d.label);
+    d3.select('#returnNarrative')
+        .property(
+            'hidden',
+            state.mode === 'narrative'
+        );
 
-  });
-
-  d3.select("#xSelect")
-    .on("change", function() {
-
-      state.x = this.value;
-
-      updateChart();
-
-    });
-
-  d3.select("#ySelect")
-    .on("change", function() {
-
-      state.y = this.value;
-
-      updateChart();
-
-    });
-
-  updateControls();
+    d3.select('#modeHelp')
+        .text(
+            state.mode === 'narrative'
+                ? 'Opening this panel does not pause the story. Changing a control does.'
+                : 'Scroll-driven chart changes are paused.'
+        );
 
 }
 
 /* =====================================================
-   RELATIONSHIP DROPDOWN
+   ENTER EXPLORATION MODE
 ===================================================== */
 
-function createRelationshipSelector() {
+function enterExplore() {
 
-  const types = Array.from(
-    new Set(
-      relationships
-        .map(d => d.type)
-        .filter(Boolean)
-    )
-  ).sort(d3.ascending);
+    state.mode = 'explore';
 
-  const options = [
-    "None",
-    "All",
-    ...types.filter(d =>
-      d !== "None" &&
-      d !== "All"
-    )
-  ];
+    state.selectedOrganisation = null;
 
-  d3.select("#relationshipSelect")
-    .selectAll("option")
-    .data(options)
-    .join("option")
-    .attr("value", d => d)
-    .text(d => d);
+    hideTooltip();
 
-  d3.select("#relationshipSelect")
-    .property("value", state.relationship)
-
-    .on("change", function() {
-
-      state.relationship = this.value;
-
-      state.selectedOrganisation = null;
-
-      hideTooltip();
-
-      updateChart();
-
-    });
+    updateModeUI();
 
 }
 
 /* =====================================================
-   UPDATE CONTROLS
+   UPDATE CONTROL VALUES
 ===================================================== */
 
 function updateControls() {
 
-  d3.select("#xSelect")
-    .property("value", state.x);
+    d3.select('#xSelect')
+        .property('value', state.x);
 
-  d3.select("#ySelect")
-    .property("value", state.y);
+    d3.select('#ySelect')
+        .property('value', state.y);
 
-  d3.select("#relationshipSelect")
-    .property("value", state.relationship);
+    d3.select('#relationshipSelect')
+        .property('value', state.relationship);
 
 }
 
 /* =====================================================
-   INTERACTIVE ORGANISATION LEGEND
+   CREATE CONTROLS
+===================================================== */
+
+function createControls() {
+
+    for (const selector of [
+        '#xSelect',
+        '#ySelect'
+    ]) {
+
+        d3.select(selector)
+
+            .selectAll('option')
+
+            .data(axisMeasures)
+
+            .join('option')
+
+            .attr('value', d => d.key)
+
+            .text(d => d.label);
+
+    }
+
+    /* X AXIS */
+
+    d3.select('#xSelect')
+
+        .on('change', function() {
+
+            enterExplore();
+
+            state.x = this.value;
+
+            updateChart();
+
+        });
+
+    /* Y AXIS */
+
+    d3.select('#ySelect')
+
+        .on('change', function() {
+
+            enterExplore();
+
+            state.y = this.value;
+
+            updateChart();
+
+        });
+
+    /* RELATIONSHIP TYPES */
+
+    const types = [
+
+        ...new Set(
+
+            relationships
+
+                .map(d => d.type)
+
+                .filter(Boolean)
+
+        )
+
+    ]
+
+    .sort(d3.ascending)
+
+    .filter(d =>
+        d !== 'None' &&
+        d !== 'All'
+    );
+
+    d3.select('#relationshipSelect')
+
+        .selectAll('option')
+
+        .data([
+            'None',
+            'All',
+            ...types
+        ])
+
+        .join('option')
+
+        .attr('value', d => d)
+
+        .text(d => d);
+
+    d3.select('#relationshipSelect')
+
+        .on('change', function() {
+
+            enterExplore();
+
+            state.relationship = this.value;
+
+            updateChart();
+
+        });
+
+    /* RETURN TO NARRATIVE */
+
+    d3.select('#returnNarrative')
+
+        .on('click', function() {
+
+            state.mode = 'narrative';
+
+            applyScene(
+                state.activeScene,
+                false
+            );
+
+            updateModeUI();
+
+        });
+
+    updateControls();
+
+    updateModeUI();
+
+}
+
+/* =====================================================
+   ORGANISATION TYPE FILTERS
 ===================================================== */
 
 function createLegend() {
 
-  const container = d3.select("#organisationFilters");
+    const items = d3.select('#organisationFilters')
 
-  const items = container
-    .selectAll(".legend-filter")
-    .data(organisationTypes)
-    .join("div")
-    .attr("class", "legend-filter");
+        .selectAll('.filter-item')
 
-  items.each(function(type) {
+        .data(organisationTypes)
 
-    const item = d3.select(this);
+        .join('div')
 
-    item.selectAll("*").remove();
+        .attr('class', 'filter-item');
 
-    /* Visibility checkbox */
+    items.each(function(type) {
 
-    const checkboxLabel = item.append("label")
-      .attr("class", "legend-checkbox-label");
+        const item = d3.select(this);
 
-    checkboxLabel.append("input")
-      .attr("type", "checkbox")
-      .attr(
-        "aria-label",
-        `Show ${type} organisations`
-      )
-      .property(
-        "checked",
-        state.visibleTypes.has(type)
-      )
-      .on("change", function() {
+        item.selectAll('*').remove();
 
-        if (this.checked) {
+        /* VISIBILITY CHECKBOX */
 
-          state.visibleTypes.add(type);
+        const label = item.append('label');
 
-        } else {
+        label.append('input')
 
-          state.visibleTypes.delete(type);
+            .attr('type', 'checkbox')
 
-        }
+            .attr(
+                'aria-label',
+                `Show ${type} organisations`
+            )
 
-        state.selectedOrganisation = null;
+            .property(
+                'checked',
+                state.visibleTypes.has(type)
+            )
 
-        hideTooltip();
+            .on('change', function() {
 
-        updateChart(false);
+                enterExplore();
 
-      });
+                if (this.checked) {
 
-    /* Colour picker */
+                    state.visibleTypes.add(type);
 
-    item.append("input")
-      .attr("type", "color")
-      .attr("class", "legend-colour")
-      .attr(
-        "aria-label",
-        `Choose colour for ${type}`
-      )
-      .attr(
-        "title",
-        `Choose colour for ${type}`
-      )
-      .property(
-        "value",
-        organisationColour(type)
-      )
-      .on("input", function() {
+                } else {
 
-        customColours.set(
-          type,
-          this.value
-        );
+                    state.visibleTypes.delete(type);
 
-        updateBubbleColours();
+                }
 
-      });
+                updateChart(false);
 
-    /* Organisation type label */
+            });
 
-    checkboxLabel.append("span")
-      .text(type);
+        /* COLOUR PICKER */
 
-  });
+        item.append('input')
 
-  /* Select all */
+            .attr('type', 'color')
 
-  d3.select("#selectAllTypes")
-    .on("click", function() {
+            .attr('class', 'legend-colour')
 
-      state.visibleTypes =
-        new Set(organisationTypes);
+            .attr(
+                'aria-label',
+                `Choose colour for ${type}`
+            )
 
-      updateLegendCheckboxes();
+            .property(
+                'value',
+                organisationColour(type)
+            )
 
-      state.selectedOrganisation = null;
+            .on('input', function() {
 
-      hideTooltip();
+                enterExplore();
 
-      updateChart(false);
+                customColours.set(
+                    type,
+                    this.value
+                );
+
+                bubbleLayer
+                    .selectAll('.bubble')
+                    .attr(
+                        'fill',
+                        d => organisationColour(
+                            d.organisationType
+                        )
+                    );
+
+            });
+
+        label.append('span')
+            .text(type);
 
     });
 
-  /* Clear all */
+    /* SELECT ALL */
 
-  d3.select("#clearAllTypes")
-    .on("click", function() {
+    d3.select('#selectAllTypes')
 
-      state.visibleTypes = new Set();
+        .on('click', function() {
 
-      updateLegendCheckboxes();
+            enterExplore();
 
-      state.selectedOrganisation = null;
+            state.visibleTypes =
+                new Set(organisationTypes);
 
-      hideTooltip();
+            syncFilters();
 
-      updateChart(false);
+            updateChart(false);
 
-    });
+        });
+
+    /* CLEAR ALL */
+
+    d3.select('#clearAllTypes')
+
+        .on('click', function() {
+
+            enterExplore();
+
+            state.visibleTypes.clear();
+
+            syncFilters();
+
+            updateChart(false);
+
+        });
 
 }
 
 /* =====================================================
-   UPDATE LEGEND CHECKBOXES
-===================================================== */
-
-function updateLegendCheckboxes() {
-
-  d3.select("#organisationFilters")
-    .selectAll(".legend-filter")
-    .select("input[type='checkbox']")
-    .property(
-      "checked",
-      d => state.visibleTypes.has(d)
-    );
-
-}
-/* =====================================================
-   CREATE GEOGRAPHY FILTERS
+   GEOGRAPHY FILTERS
 ===================================================== */
 
 function createGeographyFilters() {
 
-  const container = d3.select("#geographyFilters");
+    const items = d3.select('#geographyFilters')
 
-  const items = container
-    .selectAll(".geography-filter")
-    .data(geographies)
-    .join("label")
-    .attr("class", "geography-filter");
+        .selectAll('.filter-item')
 
-  items.selectAll("*").remove();
+        .data(geographies)
 
-  /* Checkbox */
+        .join('label')
 
-  items.append("input")
-    .attr("type", "checkbox")
-    .property(
-      "checked",
-      d => state.visibleGeographies.has(d)
-    )
-    .on("change", function(event, geography) {
+        .attr('class', 'filter-item');
 
-      if (this.checked) {
+    items.selectAll('*').remove();
 
-        state.visibleGeographies.add(geography);
+    items.append('input')
 
-      } else {
+        .attr('type', 'checkbox')
 
-        state.visibleGeographies.delete(geography);
+        .property(
+            'checked',
+            d => state.visibleGeographies.has(d)
+        )
 
-      }
+        .on('change', function(event, geography) {
 
-      state.selectedOrganisation = null;
+            enterExplore();
 
-      hideTooltip();
+            if (this.checked) {
 
-      updateGeographyCount();
+                state.visibleGeographies.add(geography);
 
-      updateChart(false);
+            } else {
 
-    });
+                state.visibleGeographies.delete(geography);
 
-  /* Geography label */
+            }
 
-  items.append("span")
-    .text(d => d);
+            updateGeographyCount();
 
-  /* Select all */
+            updateChart(false);
 
-  d3.select("#selectAllGeographies")
-    .on("click", function() {
+        });
 
-      state.visibleGeographies =
-        new Set(geographies);
+    items.append('span')
+        .text(d => d);
 
-      updateGeographyCheckboxes();
+    /* SELECT ALL */
 
-      updateGeographyCount();
+    d3.select('#selectAllGeographies')
 
-      state.selectedOrganisation = null;
+        .on('click', function() {
 
-      hideTooltip();
+            enterExplore();
 
-      updateChart(false);
+            state.visibleGeographies =
+                new Set(geographies);
 
-    });
+            syncFilters();
 
-  /* Clear all */
+            updateChart(false);
 
-  d3.select("#clearAllGeographies")
-    .on("click", function() {
+        });
 
-      state.visibleGeographies = new Set();
+    /* CLEAR ALL */
 
-      updateGeographyCheckboxes();
+    d3.select('#clearAllGeographies')
 
-      updateGeographyCount();
+        .on('click', function() {
 
-      state.selectedOrganisation = null;
+            enterExplore();
 
-      hideTooltip();
+            state.visibleGeographies.clear();
 
-      updateChart(false);
+            syncFilters();
 
-    });
+            updateChart(false);
 
-  updateGeographyCount();
+        });
+
+    updateGeographyCount();
 
 }
 
 /* =====================================================
-   UPDATE GEOGRAPHY CHECKBOXES
+   SYNCHRONISE FILTER CHECKBOXES
 ===================================================== */
 
-function updateGeographyCheckboxes() {
+function syncFilters() {
 
-  d3.select("#geographyFilters")
-    .selectAll(".geography-filter")
-    .select("input[type='checkbox']")
-    .property(
-      "checked",
-      d => state.visibleGeographies.has(d)
-    );
+    d3.select('#organisationFilters')
+
+        .selectAll('.filter-item')
+
+        .select('input[type=checkbox]')
+
+        .property(
+            'checked',
+            d => state.visibleTypes.has(d)
+        );
+
+    d3.select('#geographyFilters')
+
+        .selectAll('.filter-item')
+
+        .select('input[type=checkbox]')
+
+        .property(
+            'checked',
+            d => state.visibleGeographies.has(d)
+        );
+
+    updateGeographyCount();
 
 }
 
 /* =====================================================
-   UPDATE GEOGRAPHY COUNT
+   GEOGRAPHY COUNT
 ===================================================== */
 
 function updateGeographyCount() {
 
-  const selected = state.visibleGeographies.size;
+    d3.select('#geographyCount')
 
-  const total = geographies.length;
-
-  d3.select("#geographyCount")
-    .text(`(${selected} of ${total} selected)`);
+        .text(
+            `(${state.visibleGeographies.size} of ${geographies.length} selected)`
+        );
 
 }
+
 /* =====================================================
    VISIBLE RELATIONSHIPS
 ===================================================== */
 
 function getVisibleRelationships() {
 
-  if (state.relationship === "None") {
-    return [];
-  }
+    if (state.relationship === 'None') {
+        return [];
+    }
 
-  if (state.relationship === "All") {
-    return relationships;
-  }
+    if (state.relationship === 'All') {
+        return relationships;
+    }
 
-  return relationships.filter(d =>
-    d.type === state.relationship
-  );
+    return relationships.filter(
+        d => d.type === state.relationship
+    );
 
 }
 
@@ -1830,26 +1883,37 @@ function getVisibleRelationships() {
 
 function createAxisScale(field, range) {
 
-  const config = getAxisConfig(field);
+    const config = axisMeasures.find(
+        d => d.key === field
+    );
 
-  if (config?.scaleType === "score") {
+    if (config?.scaleType === 'score') {
+
+        return d3.scaleLinear()
+
+            .domain([0, 100])
+
+            .range(range);
+
+    }
+
+    const maximum = d3.max(
+
+        organisations,
+
+        d => Number.isFinite(d[field])
+            ? d[field]
+            : undefined
+
+    ) || 1;
 
     return d3.scaleLinear()
-      .domain([0, 100])
-      .range(range);
 
-  }
+        .domain([0, maximum])
 
-  const values = organisations
-    .map(d => d[field])
-    .filter(Number.isFinite);
+        .nice()
 
-  const maximum = d3.max(values) || 1;
-
-  return d3.scaleLinear()
-    .domain([0, maximum])
-    .nice()
-    .range(range);
+        .range(range);
 
 }
 
@@ -1859,28 +1923,40 @@ function createAxisScale(field, range) {
 
 function createRadiusScale() {
 
-  const maximum = d3.max(
-    organisations,
-    d => d.Size
-  ) || 1;
+    return d3.scaleSqrt()
 
-  return d3.scaleSqrt()
-    .domain([0, maximum])
-    .range([0, 45])
-    .clamp(true);
+        .domain([
+
+            0,
+
+            d3.max(
+                organisations,
+                d => d.Size
+            ) || 1
+
+        ])
+
+        .range([0, 45])
+
+        .clamp(true);
 
 }
 
 function bubbleRadius(d) {
 
-  if (!Number.isFinite(d.Size) || d.Size <= 0) {
-    return 5;
-  }
+    if (
+        Number.isFinite(d.Size) &&
+        d.Size > 0
+    ) {
 
-  return Math.max(
-    5,
-    radiusScale(d.Size)
-  );
+        return Math.max(
+            5,
+            radiusScale(d.Size)
+        );
+
+    }
+
+    return 5;
 
 }
 
@@ -1890,68 +1966,83 @@ function bubbleRadius(d) {
 
 function updateChart(animate = true) {
 
-currentData = organisations.filter(d =>
+    currentData = organisations.filter(d =>
 
-  Number.isFinite(d[state.x]) &&
+        Number.isFinite(d[state.x]) &&
 
-  Number.isFinite(d[state.y]) &&
+        Number.isFinite(d[state.y]) &&
 
-  state.visibleTypes.has(d.organisationType) &&
+        state.visibleTypes.has(d.organisationType) &&
 
-  state.visibleGeographies.has(d.geography)
+        state.visibleGeographies.has(d.geography)
 
-);
+    );
 
-  xScale = createAxisScale(
-    state.x,
-    [
-      margin.left,
-      width - margin.right
-    ]
-  );
+    xScale = createAxisScale(
 
-  yScale = createAxisScale(
-    state.y,
-    [
-      height - margin.bottom,
-      margin.top
-    ]
-  );
+        state.x,
 
-  radiusScale = createRadiusScale();
+        [
+            margin.left,
+            width - margin.right
+        ]
 
-  positions = new Map(
+    );
 
-    currentData.map(d => [
+    yScale = createAxisScale(
 
-      d.id,
+        state.y,
 
-      {
-        x: xScale(d[state.x]),
-        y: yScale(d[state.y])
-      }
+        [
+            height - margin.bottom,
+            margin.top
+        ]
 
-    ])
+    );
 
-  );
+    radiusScale = createRadiusScale();
 
-  const duration =
-    animate &&
-    !window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches
-      ? 700
-      : 0;
+    /* POSITIONS ARE KEYED BY ORGANISATION ID */
 
-  updateAxes(duration);
+    positions = new Map(
 
-  updateRelationships(duration);
+        currentData.map(d => [
 
-  updateBubbles(duration);
+            d.id,
 
-  updateLabels(duration);
+            {
 
-  updateStatus();
+                x: xScale(d[state.x]),
+
+                y: yScale(d[state.y])
+
+            }
+
+        ])
+
+    );
+
+    const duration =
+
+        animate &&
+
+        !matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches
+
+            ? 700
+
+            : 0;
+
+    updateAxes(duration);
+
+    updateRelationships(duration);
+
+    updateBubbles(duration);
+
+    updateLabels(duration);
+
+    updateStatus();
 
 }
 
@@ -1961,133 +2052,186 @@ currentData = organisations.filter(d =>
 
 function updateAxes(duration) {
 
-  const transition = svg.transition()
-    .duration(duration);
+    const transition = svg.transition()
+        .duration(duration);
 
-  const plotHeight =
-    height - margin.top - margin.bottom;
+    const plotHeight =
+        height - margin.top - margin.bottom;
 
-  const plotWidth =
-    width - margin.left - margin.right;
+    const plotWidth =
+        width - margin.left - margin.right;
 
-  xGrid
-    .attr(
-      "transform",
-      `translate(0,${height - margin.bottom})`
-    )
-    .transition(transition)
-    .call(
-      d3.axisBottom(xScale)
-        .ticks(6)
-        .tickSize(-plotHeight)
-        .tickFormat("")
-    );
+    /* X GRID */
 
-  yGrid
-    .attr(
-      "transform",
-      `translate(${margin.left},0)`
-    )
-    .transition(transition)
-    .call(
-      d3.axisLeft(yScale)
-        .ticks(6)
-        .tickSize(-plotWidth)
-        .tickFormat("")
-    );
+    xGrid
 
-  xAxis
-    .attr(
-      "transform",
-      `translate(0,${height - margin.bottom})`
-    )
-    .transition(transition)
-    .call(
-      d3.axisBottom(xScale)
-        .ticks(6)
-    );
+        .attr(
+            'transform',
+            `translate(0,${height - margin.bottom})`
+        )
 
-  yAxis
-    .attr(
-      "transform",
-      `translate(${margin.left},0)`
-    )
-    .transition(transition)
-    .call(
-      d3.axisLeft(yScale)
-        .ticks(6)
-    );
+        .transition(transition)
 
-  const xConfig = getAxisConfig(state.x);
-  const yConfig = getAxisConfig(state.y);
+        .call(
 
-  xTitle
-    .attr(
-      "x",
-      (margin.left + width - margin.right) / 2
-    )
-    .attr("y", height - 18)
-    .attr("text-anchor", "middle")
-    .text(xConfig?.label ?? state.x);
+            d3.axisBottom(xScale)
 
-  yTitle
-    .attr(
-      "transform",
-      `translate(22,${
-        (margin.top + height - margin.bottom) / 2
-      }) rotate(-90)`
-    )
-    .attr("text-anchor", "middle")
-    .text(yConfig?.label ?? state.y);
+                .ticks(6)
 
-  /* Vertical reference line */
+                .tickSize(-plotHeight)
 
-  if (xConfig?.scaleType === "score") {
+                .tickFormat('')
+
+        );
+
+    /* Y GRID */
+
+    yGrid
+
+        .attr(
+            'transform',
+            `translate(${margin.left},0)`
+        )
+
+        .transition(transition)
+
+        .call(
+
+            d3.axisLeft(yScale)
+
+                .ticks(6)
+
+                .tickSize(-plotWidth)
+
+                .tickFormat('')
+
+        );
+
+    /* X AXIS */
+
+    xAxis
+
+        .attr(
+            'transform',
+            `translate(0,${height - margin.bottom})`
+        )
+
+        .transition(transition)
+
+        .call(
+            d3.axisBottom(xScale).ticks(6)
+        );
+
+    /* Y AXIS */
+
+    yAxis
+
+        .attr(
+            'transform',
+            `translate(${margin.left},0)`
+        )
+
+        .transition(transition)
+
+        .call(
+            d3.axisLeft(yScale).ticks(6)
+        );
+
+    /* AXIS TITLES */
+
+    xTitle
+
+        .attr(
+            'x',
+            (margin.left + width - margin.right) / 2
+        )
+
+        .attr('y', height - 18)
+
+        .attr('text-anchor', 'middle')
+
+        .text(
+
+            axisMeasures.find(
+                d => d.key === state.x
+            )?.label ?? state.x
+
+        );
+
+    yTitle
+
+        .attr(
+            'transform',
+            `translate(22,${
+                (margin.top + height - margin.bottom) / 2
+            }) rotate(-90)`
+        )
+
+        .attr('text-anchor', 'middle')
+
+        .text(
+
+            axisMeasures.find(
+                d => d.key === state.y
+            )?.label ?? state.y
+
+        );
+
+    /* REFERENCE LINES */
+
+    const xIsScore = axisMeasures.find(
+        d => d.key === state.x
+    )?.scaleType === 'score';
+
+    const yIsScore = axisMeasures.find(
+        d => d.key === state.y
+    )?.scaleType === 'score';
 
     verticalReference
-      .style("display", null)
-      .transition(transition)
-      .attr("x1", xScale(50))
-      .attr("x2", xScale(50))
-      .attr("y1", margin.top)
-      .attr("y2", height - margin.bottom);
-
-  } else {
-
-    verticalReference
-      .style("display", "none");
-
-  }
-
-  /* Horizontal reference line */
-
-  if (yConfig?.scaleType === "score") {
+        .style(
+            'display',
+            xIsScore ? null : 'none'
+        );
 
     horizontalReference
-      .style("display", null)
-      .transition(transition)
-      .attr("x1", margin.left)
-      .attr("x2", width - margin.right)
-      .attr("y1", yScale(50))
-      .attr("y2", yScale(50));
+        .style(
+            'display',
+            yIsScore ? null : 'none'
+        );
 
-  } else {
+    if (xIsScore) {
 
-    horizontalReference
-      .style("display", "none");
+        verticalReference
 
-  }
+            .transition(transition)
+
+            .attr('x1', xScale(50))
+
+            .attr('x2', xScale(50))
+
+            .attr('y1', margin.top)
+
+            .attr('y2', height - margin.bottom);
+
+    }
+
+    if (yIsScore) {
+
+        horizontalReference
+
+            .transition(transition)
+
+            .attr('x1', margin.left)
+
+            .attr('x2', width - margin.right)
+
+            .attr('y1', yScale(50))
+
+            .attr('y2', yScale(50));
+
+    }
 
 }
-
-/* =====================================================
-   RELATIONSHIP STRENGTH OPACITY
-===================================================== */
-
-const strengthOpacity = d3.scaleLinear()
-  .domain([1, 100])
-  .range([0.15, 0.95])
-  .clamp(true);
 
 /* =====================================================
    RELATIONSHIP OPACITY
@@ -2095,21 +2239,104 @@ const strengthOpacity = d3.scaleLinear()
 
 function relationshipOpacity(d) {
 
-  const baseOpacity = Number.isFinite(d.strength)
-    ? strengthOpacity(d.strength)
-    : 0.4;
+    const baseOpacity = Number.isFinite(d.strength)
 
-  if (!state.selectedOrganisation) {
-    return baseOpacity;
-  }
+        ? strengthOpacity(d.strength)
 
-  const connected =
-    d.source === state.selectedOrganisation ||
-    d.target === state.selectedOrganisation;
+        : 0.4;
 
-  return connected
-    ? baseOpacity
-    : 0.02;
+    if (
+        !state.selectedOrganisation ||
+
+        d.source === state.selectedOrganisation ||
+
+        d.target === state.selectedOrganisation
+    ) {
+
+        return baseOpacity;
+
+    }
+
+    return 0.02;
+
+}
+
+/* =====================================================
+   CURVED RELATIONSHIP PATH
+===================================================== */
+
+function createRelationshipPath(d) {
+
+    const source = positions.get(d.source);
+
+    const target = positions.get(d.target);
+
+    if (!source || !target) {
+        return '';
+    }
+
+    const dx = target.x - source.x;
+
+    const dy = target.y - source.y;
+
+    const distance = Math.hypot(dx, dy);
+
+    /* IDENTICAL POSITIONS */
+
+    if (distance < 0.001) {
+
+        const radius =
+            20 + Math.abs(d.curveIndex) * 12;
+
+        return `
+
+            M ${source.x} ${source.y}
+
+            C
+            ${source.x + radius} ${source.y - radius}
+            ${source.x + radius} ${source.y + radius}
+            ${source.x} ${source.y}
+
+        `;
+
+    }
+
+    const midpointX =
+        (source.x + target.x) / 2;
+
+    const midpointY =
+        (source.y + target.y) / 2;
+
+    const curve =
+
+        Math.min(35, distance * 0.08) +
+
+        d.curveIndex * 24;
+
+    const direction =
+        d.source < d.target ? 1 : -1;
+
+    const controlX =
+
+        midpointX -
+
+        dy / distance * curve * direction;
+
+    const controlY =
+
+        midpointY +
+
+        dx / distance * curve * direction;
+
+    return `
+
+        M ${source.x} ${source.y}
+
+        Q ${controlX} ${controlY}
+
+        ${target.x} ${target.y}
+
+    `;
 
 }
 
@@ -2119,184 +2346,186 @@ function relationshipOpacity(d) {
 
 function updateRelationships(duration) {
 
-  const visible = getVisibleRelationships()
-    .filter(d =>
-      positions.has(d.source) &&
-      positions.has(d.target)
+    const visible = getVisibleRelationships()
+
+        .filter(d =>
+
+            positions.has(d.source) &&
+
+            positions.has(d.target)
+
+        );
+
+    /* GROUP MULTIPLE RELATIONSHIPS */
+
+    const groups = d3.group(
+
+        visible,
+
+        d => [
+
+            d.source,
+
+            d.target
+
+        ].sort().join('|')
+
     );
 
-  const grouped = d3.group(
-    visible,
-    d => [
-      d.source,
-      d.target
-    ].sort().join("|")
-  );
+    const linkData = [];
 
-  const linkData = [];
+    groups.forEach(group => {
 
-  grouped.forEach(group => {
+        group.sort(
+            (a, b) => d3.ascending(a.id, b.id)
+        );
 
-    group.sort((a, b) =>
-      d3.ascending(a.id, b.id)
-    );
+        group.forEach((d, index) => {
 
-    group.forEach((d, index) => {
+            linkData.push({
 
-      linkData.push({
+                ...d,
 
-        ...d,
+                curveIndex:
+                    index - (group.length - 1) / 2
 
-        curveIndex:
-          index - (group.length - 1) / 2,
+            });
 
-        pairCount:
-          group.length
-
-      });
+        });
 
     });
 
-  });
+    const selection = linkLayer
 
-  const selection = linkLayer
-    .selectAll(".relationship-link")
-    .data(linkData, d => d.id);
+        .selectAll('.relationship-link')
 
-  selection.exit()
-    .interrupt()
-    .remove();
+        .data(
+            linkData,
+            d => d.id
+        );
 
-  const entered = selection.enter()
-    .append("path")
-    .attr("class", "relationship-link")
-    .style("stroke-opacity", 0)
-    .on("mouseenter", relationshipEnter)
-    .on("mouseleave", relationshipLeave);
+    selection.exit()
+        .interrupt()
+        .remove();
 
-  entered.append("title");
+    const entered = selection.enter()
 
-  const merged = entered.merge(selection);
+        .append('path')
 
-  merged.select("title")
-    .text(d =>
-      `${d.sourceName || d.source} to ` +
-      `${d.targetName || d.target}: ` +
-      `${d.type}, strength ${formatValue(d.strength)}`
-    );
+        .attr('class', 'relationship-link')
 
-  merged
-    .transition()
-    .duration(duration)
-    .attr("d", createRelationshipPath)
-    .attr("stroke-width", 1.5)
-    .style(
-      "stroke-opacity",
-      d => relationshipOpacity(d)
-    );
+        .style('stroke-opacity', 0)
 
-}
+        .on('mouseenter', function(event, d) {
 
-/* =====================================================
-   CURVED RELATIONSHIP PATHS
-===================================================== */
+            d3.select(this)
 
-function createRelationshipPath(d) {
+                .attr('stroke', '#212b32')
 
-  const source = positions.get(d.source);
-  const target = positions.get(d.target);
+                .style(
+                    'stroke-opacity',
+                    relationshipOpacity(d)
+                );
 
-  if (!source || !target) {
-    return "";
-  }
+            d3.select('#chartStatus')
 
-  const dx = target.x - source.x;
-  const dy = target.y - source.y;
+                .text(
 
-  const distance = Math.hypot(dx, dy);
+                    `${d.sourceName || d.source} → ` +
 
-  /* Organisations occupying the same position */
+                    `${d.targetName || d.target}: ` +
 
-  if (distance < 0.001) {
+                    `${d.type}, strength ${formatValue(d.strength)}`
 
-    const loopSize =
-      20 + Math.abs(d.curveIndex) * 12;
+                );
 
-    return `
-      M ${source.x} ${source.y}
-      C
-      ${source.x + loopSize} ${source.y - loopSize}
-      ${source.x + loopSize} ${source.y + loopSize}
-      ${source.x} ${source.y}
-    `;
+        })
 
-  }
+        .on('mouseleave', function() {
 
-  const midpointX =
-    (source.x + target.x) / 2;
+            d3.select(this)
+                .attr('stroke', '#425563');
 
-  const midpointY =
-    (source.y + target.y) / 2;
+            refreshHighlights();
 
-  const normalX = -dy / distance;
-  const normalY = dx / distance;
+            updateStatus();
 
-  const baselineCurve =
-    Math.min(35, distance * 0.08);
+        });
 
-  const separation =
-    d.curveIndex * 24;
+    entered.append('title');
 
-  const curve =
-    baselineCurve + separation;
+    const merged = entered.merge(selection);
 
-  const direction =
-    d.source < d.target ? 1 : -1;
+    merged.select('title')
 
-  const controlX =
-    midpointX + normalX * curve * direction;
+        .text(d =>
 
-  const controlY =
-    midpointY + normalY * curve * direction;
+            `${d.sourceName || d.source} to ` +
 
-  return `
-    M ${source.x} ${source.y}
-    Q ${controlX} ${controlY}
-    ${target.x} ${target.y}
-  `;
+            `${d.targetName || d.target}: ` +
+
+            `${d.type}, strength ${formatValue(d.strength)}`
+
+        );
+
+    merged
+
+        .transition()
+
+        .duration(duration)
+
+        .attr(
+            'd',
+            createRelationshipPath
+        )
+
+        .attr(
+            'stroke-width',
+            1.5
+        )
+
+        .style(
+            'stroke-opacity',
+            relationshipOpacity
+        );
 
 }
 
 /* =====================================================
-   RELATIONSHIP HOVER
+   BUBBLE OPACITY
 ===================================================== */
 
-function relationshipEnter(event, d) {
+function bubbleOpacity(d) {
 
-  d3.select(event.currentTarget)
-    .attr("stroke", "#212b32")
-    .style(
-      "stroke-opacity",
-      relationshipOpacity(d)
-    );
+    if (!state.selectedOrganisation) {
+        return 0.88;
+    }
 
-  d3.select("#chartStatus")
-    .text(
-      `${d.sourceName || d.source} → ` +
-      `${d.targetName || d.target}: ` +
-      `${d.type}, strength ${formatValue(d.strength)}`
-    );
+    if (d.id === state.selectedOrganisation) {
+        return 1;
+    }
 
-}
+    const connected = getVisibleRelationships()
 
-function relationshipLeave(event) {
+        .some(link =>
 
-  d3.select(event.currentTarget)
-    .attr("stroke", "#425563");
+            (
+                link.source === state.selectedOrganisation &&
 
-  refreshHighlights();
+                link.target === d.id
+            )
 
-  updateStatus();
+            ||
+
+            (
+                link.target === state.selectedOrganisation &&
+
+                link.source === d.id
+            )
+
+        );
+
+    return connected ? 1 : 0.15;
 
 }
 
@@ -2306,89 +2535,103 @@ function relationshipLeave(event) {
 
 function updateBubbles(duration) {
 
-  const bubbles = bubbleLayer
-    .selectAll(".bubble")
-    .data(currentData, d => d.id);
+    const selection = bubbleLayer
 
-  bubbles.exit()
-    .interrupt()
-    .remove();
+        .selectAll('.bubble')
 
-  const entered = bubbles.enter()
-    .append("circle")
-    .attr("class", "bubble")
-    .attr("tabindex", 0)
-    .attr("cx", d => xScale(d[state.x]))
-    .attr("cy", d => yScale(d[state.y]))
-    .attr("r", 0)
-    .on("mouseenter", showOrganisation)
-    .on("mousemove", moveTooltip)
-    .on("mouseleave", hideOrganisation)
-    .on("focus", showOrganisation)
-    .on("blur", hideOrganisation);
+        .data(
+            currentData,
+            d => d.id
+        );
 
-  entered.merge(bubbles)
-    .attr(
-      "fill",
-      d => organisationColour(d.organisationType)
-    )
-    .attr(
-      "aria-label",
-      d => d.organisation
-    )
-    .transition()
-    .duration(duration)
-    .attr(
-      "cx",
-      d => xScale(d[state.x])
-    )
-    .attr(
-      "cy",
-      d => yScale(d[state.y])
-    )
-    .attr(
-      "r",
-      d => bubbleRadius(d)
-    )
-    .style(
-      "opacity",
-      d => bubbleOpacity(d)
-    );
+    selection.exit()
+        .interrupt()
+        .remove();
 
-}
+    const entered = selection.enter()
 
-/* =====================================================
-   BUBBLE HIGHLIGHTING
-===================================================== */
+        .append('circle')
 
-function bubbleOpacity(d) {
+        .attr('class', 'bubble')
 
-  if (!state.selectedOrganisation) {
-    return 0.88;
-  }
+        .attr('tabindex', 0)
 
-  if (d.id === state.selectedOrganisation) {
-    return 1;
-  }
+        .attr('role', 'button')
 
-  const connected = getVisibleRelationships()
-    .some(link =>
+        .attr(
+            'cx',
+            d => xScale(d[state.x])
+        )
 
-      (
-        link.source === state.selectedOrganisation &&
-        link.target === d.id
-      )
+        .attr(
+            'cy',
+            d => yScale(d[state.y])
+        )
 
-      ||
+        .attr('r', 0)
 
-      (
-        link.target === state.selectedOrganisation &&
-        link.source === d.id
-      )
+        .on(
+            'mouseenter',
+            showOrganisation
+        )
 
-    );
+        .on(
+            'mousemove',
+            moveTooltip
+        )
 
-  return connected ? 1 : 0.15;
+        .on(
+            'mouseleave',
+            hideOrganisation
+        )
+
+        .on(
+            'focus',
+            showOrganisation
+        )
+
+        .on(
+            'blur',
+            hideOrganisation
+        );
+
+    entered.merge(selection)
+
+        .attr(
+            'fill',
+            d => organisationColour(
+                d.organisationType
+            )
+        )
+
+        .attr(
+            'aria-label',
+            d => d.organisation
+        )
+
+        .transition()
+
+        .duration(duration)
+
+        .attr(
+            'cx',
+            d => xScale(d[state.x])
+        )
+
+        .attr(
+            'cy',
+            d => yScale(d[state.y])
+        )
+
+        .attr(
+            'r',
+            bubbleRadius
+        )
+
+        .style(
+            'opacity',
+            bubbleOpacity
+        );
 
 }
 
@@ -2398,82 +2641,42 @@ function bubbleOpacity(d) {
 
 function updateLabels(duration) {
 
-  const labels = labelLayer
-    .selectAll(".bubble-label")
-    .data(currentData, d => d.id);
+    const selection = labelLayer
 
-  labels.exit().remove();
+        .selectAll('.bubble-label')
 
-  labels.enter()
-    .append("text")
-    .attr("class", "bubble-label")
-    .merge(labels)
-    .text(d => d.organisation)
-    .transition()
-    .duration(duration)
-    .attr(
-      "x",
-      d => xScale(d[state.x])
-    )
-    .attr(
-      "y",
-      d => yScale(d[state.y])
-    )
-    .attr("text-anchor", "middle")
-    .attr("dominant-baseline", "middle");
+        .data(
+            currentData,
+            d => d.id
+        );
 
-}
+    selection.exit().remove();
 
-/* =====================================================
-   ORGANISATION TOOLTIP
-===================================================== */
+    selection.enter()
 
-function showOrganisation(event, d) {
+        .append('text')
 
-  state.selectedOrganisation = d.id;
+        .attr('class', 'bubble-label')
 
-  refreshHighlights();
+        .merge(selection)
 
-  const html = `
+        .text(
+            d => d.organisation
+        )
 
-    <div class="tooltip-title">
-      ${escapeHTML(d.organisation)}
-    </div>
+        .transition()
 
-    <div class="tooltip-type">
-      ${escapeHTML(d.organisationType)}
-      | ${escapeHTML(d.geography)}
-    </div>
+        .duration(duration)
 
-    ${tooltipRow("Organisation size", d.Size)}
+        .attr(
+            'x',
+            d => xScale(d[state.x])
+        )
 
-    ${tooltipRow("PHI capacity", d.PHI_Capacity)}
-
-    ${tooltipRow("Capability", d.Capability)}
-
-    ${tooltipRow("PH specialised", d.PH_Specialised)}
-
-    ${tooltipRow(
-      "PHI specialised",
-      d.PH_Intelligence_Specialised
-    )}
-
-    ${tooltipRow("Autonomy", d.Autonomy)}
-
-    ${tooltipRow("Innovation", d.Innovation)}
-
-    ${tooltipRow("Source quantity", d.Source_quantity)}
-
-    ${tooltipRow("Output quantity", d.Output_quantity)}
-
-  `;
-
-  d3.select("#tooltip")
-    .html(html)
-    .classed("visible", true)
-    .attr("aria-hidden", "false");
-
-  moveTooltip(event);
+        .attr(
+            'y',
+            d => yScale(d[state.y])
+        );
 
 }
 
@@ -2483,93 +2686,212 @@ function showOrganisation(event, d) {
 
 function tooltipRow(label, value) {
 
-  if (!Number.isFinite(value)) {
-    return "";
-  }
+    if (!Number.isFinite(value)) {
+        return '';
+    }
 
-  return `
+    return `
 
-    <div class="tooltip-row">
+        <div class="tooltip-row">
 
-      <span>
-        ${escapeHTML(label)}
-      </span>
+            <span>
+                ${escapeHTML(label)}
+            </span>
 
-      <strong>
-        ${formatValue(value)}
-      </strong>
+            <strong>
+                ${formatValue(value)}
+            </strong>
 
-    </div>
+        </div>
 
-  `;
+    `;
 
 }
 
 /* =====================================================
-   TOOLTIP POSITION
+   SHOW ORGANISATION TOOLTIP
+===================================================== */
+
+function showOrganisation(event, d) {
+
+    state.selectedOrganisation = d.id;
+
+    refreshHighlights();
+
+    const html = `
+
+        <div class="tooltip-title">
+            ${escapeHTML(d.organisation)}
+        </div>
+
+        <div class="tooltip-type">
+            ${escapeHTML(d.organisationType)}
+            |
+            ${escapeHTML(d.geography)}
+        </div>
+
+        ${tooltipRow(
+            'Organisation size',
+            d.Size
+        )}
+
+        ${axisMeasures.map(m =>
+
+            tooltipRow(
+                m.label,
+                d[m.key]
+            )
+
+        ).join('')}
+
+    `;
+
+    d3.select('#tooltip')
+
+        .html(html)
+
+        .classed(
+            'visible',
+            true
+        )
+
+        .attr(
+            'aria-hidden',
+            'false'
+        );
+
+    moveTooltip(event);
+
+}
+
+/* =====================================================
+   POSITION TOOLTIP
 ===================================================== */
 
 function moveTooltip(event) {
 
-  const shell = document
-    .querySelector(".chart-shell")
-    .getBoundingClientRect();
+    const shell = document
 
-  const tooltip = d3.select("#tooltip");
-  const tooltipNode = tooltip.node();
+        .querySelector('.chart-shell')
 
-  const tooltipWidth = tooltipNode.offsetWidth;
-  const tooltipHeight = tooltipNode.offsetHeight;
+        .getBoundingClientRect();
 
-  let pointerX;
-  let pointerY;
+    const tooltip = d3.select('#tooltip');
 
-  if (
-    Number.isFinite(event.clientX) &&
-    Number.isFinite(event.clientY) &&
-    event.type !== "focus"
-  ) {
+    const node = tooltip.node();
 
-    pointerX = event.clientX - shell.left;
-    pointerY = event.clientY - shell.top;
+    const tooltipWidth = node.offsetWidth;
 
-  } else {
+    const tooltipHeight = node.offsetHeight;
 
-    const bounds = event.currentTarget
-      .getBoundingClientRect();
+    let pointerX;
+    let pointerY;
 
-    pointerX =
-      bounds.left + bounds.width / 2 - shell.left;
+    if (
 
-    pointerY =
-      bounds.top + bounds.height / 2 - shell.top;
+        Number.isFinite(event.clientX) &&
 
-  }
+        Number.isFinite(event.clientY) &&
 
-  let x = pointerX + 15;
-  let y = pointerY + 15;
+        event.type !== 'focus'
 
-  if (x + tooltipWidth > shell.width - 8) {
-    x = pointerX - tooltipWidth - 15;
-  }
+    ) {
 
-  if (y + tooltipHeight > shell.height - 8) {
-    y = pointerY - tooltipHeight - 15;
-  }
+        pointerX =
+            event.clientX - shell.left;
 
-  x = Math.max(
-    8,
-    Math.min(x, shell.width - tooltipWidth - 8)
-  );
+        pointerY =
+            event.clientY - shell.top;
 
-  y = Math.max(
-    8,
-    Math.min(y, shell.height - tooltipHeight - 8)
-  );
+    } else {
 
-  tooltip
-    .style("left", `${x}px`)
-    .style("top", `${y}px`);
+        const bounds = event.currentTarget
+
+            .getBoundingClientRect();
+
+        pointerX =
+
+            bounds.left +
+
+            bounds.width / 2 -
+
+            shell.left;
+
+        pointerY =
+
+            bounds.top +
+
+            bounds.height / 2 -
+
+            shell.top;
+
+    }
+
+    let x = pointerX + 15;
+
+    let y = pointerY + 15;
+
+    if (
+        x + tooltipWidth > shell.width - 8
+    ) {
+
+        x = pointerX - tooltipWidth - 15;
+
+    }
+
+    if (
+        y + tooltipHeight > shell.height - 8
+    ) {
+
+        y = pointerY - tooltipHeight - 15;
+
+    }
+
+    x = Math.max(
+
+        8,
+
+        Math.min(
+
+            x,
+
+            Math.max(
+                8,
+                shell.width - tooltipWidth - 8
+            )
+
+        )
+
+    );
+
+    y = Math.max(
+
+        8,
+
+        Math.min(
+
+            y,
+
+            Math.max(
+                8,
+                shell.height - tooltipHeight - 8
+            )
+
+        )
+
+    );
+
+    tooltip
+
+        .style(
+            'left',
+            `${x}px`
+        )
+
+        .style(
+            'top',
+            `${y}px`
+        );
 
 }
 
@@ -2579,43 +2901,53 @@ function moveTooltip(event) {
 
 function hideTooltip() {
 
-  d3.select("#tooltip")
-    .classed("visible", false)
-    .attr("aria-hidden", "true");
+    d3.select('#tooltip')
+
+        .classed(
+            'visible',
+            false
+        )
+
+        .attr(
+            'aria-hidden',
+            'true'
+        );
 
 }
 
 function hideOrganisation() {
 
-  state.selectedOrganisation = null;
+    state.selectedOrganisation = null;
 
-  hideTooltip();
+    hideTooltip();
 
-  refreshHighlights();
+    refreshHighlights();
 
 }
 
 /* =====================================================
-   REFRESH HIGHLIGHTS
-
-   No transition interruption.
+   REFRESH HIGHLIGHTING
 ===================================================== */
 
 function refreshHighlights() {
 
-  bubbleLayer
-    .selectAll(".bubble")
-    .style(
-      "opacity",
-      d => bubbleOpacity(d)
-    );
+    bubbleLayer
 
-  linkLayer
-    .selectAll(".relationship-link")
-    .style(
-      "stroke-opacity",
-      d => relationshipOpacity(d)
-    );
+        .selectAll('.bubble')
+
+        .style(
+            'opacity',
+            bubbleOpacity
+        );
+
+    linkLayer
+
+        .selectAll('.relationship-link')
+
+        .style(
+            'stroke-opacity',
+            relationshipOpacity
+        );
 
 }
 
@@ -2625,170 +2957,260 @@ function refreshHighlights() {
 
 const scenes = {
 
-  capability: {
+    capability: {
 
-    x: "Capability",
-    y: "Innovation",
-    relationship: "None"
+        x: 'Capability',
 
-  },
+        y: 'Innovation',
 
-  specialism: {
+        relationship: 'None'
 
-    x: "PH_Specialised",
-    y: "PH_Intelligence_Specialised",
-    relationship: "None"
+    },
 
-  },
+    specialism: {
 
-  autonomy: {
+        x: 'PH_Specialised',
 
-    x: "Autonomy",
-    y: "Capability",
-    relationship: "None"
+        y: 'PH_Intelligence_Specialised',
 
-  },
+        relationship: 'None'
 
-  network: {
+    },
 
-    x: "Capability",
-    y: "Innovation",
-    relationship: "All"
+    autonomy: {
 
-  },
+        x: 'Autonomy',
 
-  explore: {
+        y: 'Capability',
 
-    x: null,
-    y: null,
-    relationship: null
+        relationship: 'None'
 
-  }
+    },
+
+    network: {
+
+        x: 'Capability',
+
+        y: 'Innovation',
+
+        relationship: 'All'
+
+    },
+
+    explore: {
+
+        x: null,
+
+        y: null,
+
+        relationship: null
+
+    }
 
 };
 
 /* =====================================================
-   APPLY SCENE
+   APPLY NARRATIVE SCENE
 ===================================================== */
 
-function applyScene(name, animate = true) {
+function applyScene(
+    name,
+    animate = true
+) {
 
-  const scene = scenes[name];
+    const scene = scenes[name];
 
-  if (!scene) {
-    return;
-  }
+    if (!scene) {
+        return;
+    }
 
-  if (
-    scene.x !== null &&
-    axisMeasures.some(d => d.key === scene.x)
-  ) {
+    /* X AXIS */
 
-    state.x = scene.x;
+    if (
 
-  }
+        scene.x &&
 
-  if (
-    scene.y !== null &&
-    axisMeasures.some(d => d.key === scene.y)
-  ) {
+        axisMeasures.some(
+            d => d.key === scene.x
+        )
 
-    state.y = scene.y;
+    ) {
 
-  }
-
-  if (scene.relationship !== null) {
-
-    const available = d3.select("#relationshipSelect")
-      .selectAll("option")
-      .nodes()
-      .map(option => option.value);
-
-    if (available.includes(scene.relationship)) {
-
-      state.relationship = scene.relationship;
+        state.x = scene.x;
 
     }
 
-  }
+    /* Y AXIS */
 
-  state.selectedOrganisation = null;
+    if (
 
-  hideTooltip();
+        scene.y &&
 
-  updateControls();
+        axisMeasures.some(
+            d => d.key === scene.y
+        )
 
-  updateChart(animate);
+    ) {
+
+        state.y = scene.y;
+
+    }
+
+    /* RELATIONSHIP */
+
+    if (
+
+        scene.relationship !== null &&
+
+        scene.relationship !== undefined
+
+    ) {
+
+        const available = d3
+
+            .select('#relationshipSelect')
+
+            .selectAll('option')
+
+            .nodes()
+
+            .map(node => node.value);
+
+        if (
+            available.includes(scene.relationship)
+        ) {
+
+            state.relationship =
+                scene.relationship;
+
+        }
+
+    }
+
+    state.selectedOrganisation = null;
+
+    hideTooltip();
+
+    updateControls();
+
+    updateChart(animate);
 
 }
 
 /* =====================================================
    SCROLL OBSERVER
+
+   Tracks the active scene even during exploration mode.
+
+   Only applies scene changes in narrative mode.
 ===================================================== */
 
 function createScrollObserver() {
 
-  const steps = Array.from(
-    document.querySelectorAll(".step")
-  );
+    const steps = [
 
-  let activeScene = null;
+        ...document.querySelectorAll('.step')
 
-  const observer = new IntersectionObserver(
+    ];
 
-    entries => {
+    let active = null;
 
-      const visible = entries
-        .filter(entry => entry.isIntersecting)
-        .sort(
-          (a, b) =>
-            b.intersectionRatio -
-            a.intersectionRatio
-        );
+    function activate(step) {
 
-      if (!visible.length) {
-        return;
-      }
+        if (!step) {
+            return;
+        }
 
-      const activeStep = visible[0].target;
+        const scene = step.dataset.scene;
 
-      const scene = activeStep.dataset.scene;
+        if (scene === active) {
+            return;
+        }
 
-      if (scene === activeScene) {
-        return;
-      }
+        active = scene;
 
-      activeScene = scene;
+        state.activeScene = scene;
 
-      steps.forEach(step => {
+        steps.forEach(s => {
 
-        step.classList.toggle(
-          "active",
-          step === activeStep
-        );
+            s.classList.toggle(
 
-      });
+                'active',
 
-      applyScene(scene);
+                s === step
 
-    },
+            );
 
-    {
+        });
 
-      rootMargin:
-        "-35% 0px -45% 0px",
+        if (
+            state.mode === 'narrative'
+        ) {
 
-      threshold: [0, 0.15, 0.35, 0.6]
+            applyScene(scene);
+
+        }
 
     }
 
-  );
+    const observer = new IntersectionObserver(
 
-  steps.forEach(step => observer.observe(step));
+        entries => {
 
-  if (steps.length) {
-    steps[0].classList.add("active");
-  }
+            const candidates = entries
+
+                .filter(
+                    entry => entry.isIntersecting
+                )
+
+                .sort(
+
+                    (a, b) =>
+
+                        b.intersectionRatio -
+
+                        a.intersectionRatio
+
+                );
+
+            if (candidates.length) {
+
+                activate(
+                    candidates[0].target
+                );
+
+            }
+
+        },
+
+        {
+
+            rootMargin:
+                '-35% 0px -45% 0px',
+
+            threshold: [
+                0,
+                0.15,
+                0.35,
+                0.6
+            ]
+
+        }
+
+    );
+
+    steps.forEach(
+        step => observer.observe(step)
+    );
+
+    if (steps.length) {
+
+        steps[0].classList.add('active');
+
+        state.activeScene =
+            steps[0].dataset.scene;
+
+    }
 
 }
 
@@ -2798,29 +3220,219 @@ function createScrollObserver() {
 
 function updateStatus() {
 
-  const visibleCount = getVisibleRelationships()
-    .filter(d =>
-      positions.has(d.source) &&
-      positions.has(d.target)
-    )
-    .length;
+    const count = getVisibleRelationships()
 
-  const relationshipText =
-    state.relationship === "None"
-      ? "No relationships selected"
-      : `${visibleCount} relationships displayed`;
+        .filter(d =>
 
-  d3.select("#chartStatus")
-    .text(
-      `${currentData.length} organisations visible. ` +
-      `X: ${state.x}. ` +
-      `Y: ${state.y}. ` +
-      `${relationshipText}.`
-    );
+            positions.has(d.source) &&
+
+            positions.has(d.target)
+
+        )
+
+        .length;
+
+    const relationshipText =
+
+        state.relationship === 'None'
+
+            ? 'No relationships selected'
+
+            : `${count} relationships displayed`;
+
+    const modeText =
+
+        state.mode === 'explore'
+
+            ? 'Exploration mode.'
+
+            : 'Narrative mode.';
+
+    d3.select('#chartStatus')
+
+        .text(
+
+            `${currentData.length} organisations visible. ` +
+
+            `X: ${state.x}. ` +
+
+            `Y: ${state.y}. ` +
+
+            `${relationshipText}. ` +
+
+            modeText
+
+        );
 
 }
+
+/* =====================================================
+   LOAD DATA AND INITIALISE
+===================================================== */
+
+Promise.all([
+
+    d3.csv(
+        organisationsURL,
+        parseOrganisation
+    ),
+
+    d3.csv(
+        relationshipsURL,
+        parseRelationship
+    )
+
+])
+
+.then(([organisationData, relationshipData]) => {
+
+    /* ORGANISATIONS */
+
+    organisations = organisationData.filter(d =>
+
+        d.id &&
+
+        d.organisation
+
+    );
+
+    /* RELATIONSHIPS */
+
+    relationships = relationshipData.filter(d =>
+
+        d.id &&
+
+        d.source &&
+
+        d.target &&
+
+        d.type
+
+    );
+
+    /* VALIDATE RELATIONSHIP IDS */
+
+    const ids = new Set(
+
+        organisations.map(
+            d => d.id
+        )
+
+    );
+
+    const unmatched = relationships.filter(d =>
+
+        !ids.has(d.source) ||
+
+        !ids.has(d.target)
+
+    );
+
+    if (unmatched.length) {
+
+        console.warn(
+
+            'Relationships with unmatched organisation IDs:',
+
+            unmatched
+
+        );
+
+    }
+
+    relationships = relationships.filter(d =>
+
+        ids.has(d.source) &&
+
+        ids.has(d.target)
+
+    );
+
+    /* ORGANISATION TYPES */
+
+    organisationTypes = [
+
+        ...new Set(
+
+            organisations
+
+                .map(
+                    d => d.organisationType
+                )
+
+                .filter(Boolean)
+
+        )
+
+    ].sort(d3.ascending);
+
+    /* GEOGRAPHIES */
+
+    geographies = [
+
+        ...new Set(
+
+            organisations
+
+                .map(
+                    d => d.geography
+                )
+
+                .filter(Boolean)
+
+        )
+
+    ].sort(d3.ascending);
+
+    /* INITIAL FILTERS */
+
+    state.visibleTypes =
+        new Set(organisationTypes);
+
+    state.visibleGeographies =
+        new Set(geographies);
+
+    /* INITIALISE */
+
+    createControls();
+
+    createLegend();
+
+    createGeographyFilters();
+
+    createScrollObserver();
+
+    applyScene(
+        'capability',
+        false
+    );
+
+})
+
+.catch(error => {
+
+    console.error(
+
+        'CSV loading or chart initialisation error:',
+
+        error
+
+    );
+
+    d3.select('#chartStatus')
+
+        .text(
+
+            'The visualisation could not be initialised. ' +
+
+            'Check the CSV files and browser console.'
+
+        );
+
+});
 
 </script>
 
 </body>
+
 </html>
