@@ -23,7 +23,6 @@
     --grid: #d8dde0;
     --panel: #f0f4f5;
     --focus: #ffdd00;
-    --banner-height: 52px;
 }
 
 * {
@@ -150,12 +149,12 @@ header p {
 }
 
 /* =====================================================
-   AXIS AND RELATIONSHIP CONTROLS
+   AXIS, RELATIONSHIP AND YEAR CONTROLS
 ===================================================== */
 
 .controls-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
 }
 
@@ -305,7 +304,7 @@ header p {
 
 .graphic-column {
     position: sticky;
-    top: calc(var(--banner-height) + 12px);
+    top: 70px;
     min-width: 0;
 }
 
@@ -534,11 +533,14 @@ header p {
 
     .step {
         min-height: 60vh;
-        align-items: center;
     }
 
     .filter-grid {
         grid-template-columns: 1fr;
+    }
+
+    .controls-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -639,7 +641,7 @@ header p {
 
         </div>
 
-        <!-- AXIS AND RELATIONSHIP CONTROLS -->
+        <!-- AXIS, RELATIONSHIP AND YEAR CONTROLS -->
 
         <div class="controls-grid">
 
@@ -670,6 +672,16 @@ header p {
                 </label>
 
                 <select id="relationshipSelect"></select>
+
+            </div>
+
+            <div class="control">
+
+                <label for="yearSelect">
+                    Year
+                </label>
+
+                <select id="yearSelect"></select>
 
             </div>
 
@@ -1008,7 +1020,7 @@ header p {
                 </h2>
 
                 <p>
-                    Open the options panel to change axes,
+                    Open the options panel to change year, axes,
                     relationship types, organisation visibility,
                     geography and colours.
 
@@ -1118,6 +1130,8 @@ const state = {
 
     activeScene: 'capability',
 
+    year: null,
+
     x: 'Capability',
 
     y: 'Innovation',
@@ -1141,6 +1155,10 @@ let relationships = [];
 
 let organisationTypes = [];
 let geographies = [];
+let years = [];
+
+let hasOrganisationYears = false;
+let hasRelationshipYears = false;
 
 let currentData = [];
 
@@ -1289,6 +1307,24 @@ function toNumber(value) {
 
 }
 
+/* =====================================================
+   PARSE YEAR
+===================================================== */
+
+function parseYear(value) {
+
+    const text = String(value ?? '').trim();
+
+    return /^\d{4}$/.test(text)
+        ? text
+        : null;
+
+}
+
+/* =====================================================
+   NORMALISE ORGANISATION IDS
+===================================================== */
+
 function normaliseID(value) {
 
     const text = String(value ?? '').trim();
@@ -1305,6 +1341,10 @@ function normaliseID(value) {
 
 }
 
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
 function escapeHTML(value) {
 
     return String(value ?? '')
@@ -1315,6 +1355,10 @@ function escapeHTML(value) {
         .replaceAll("'", '&#039;');
 
 }
+
+/* =====================================================
+   FORMAT VALUES
+===================================================== */
 
 function formatValue(value) {
 
@@ -1338,6 +1382,8 @@ function parseOrganisation(d) {
         id: normaliseID(d.ID),
 
         parent: normaliseID(d.Parent),
+
+        year: parseYear(d.Year),
 
         organisation:
             String(d.Organisation_name ?? '').trim(),
@@ -1378,6 +1424,9 @@ function parseRelationship(d) {
         id:
             String(d.relationship_id ?? '').trim(),
 
+        year:
+            parseYear(d.Year),
+
         sourceName:
             String(d.source_name ?? '').trim(),
 
@@ -1407,6 +1456,7 @@ function parseRelationship(d) {
 function updateModeUI() {
 
     d3.select('#modeBadge')
+
         .text(
             state.mode === 'narrative'
                 ? 'Narrative mode'
@@ -1414,12 +1464,14 @@ function updateModeUI() {
         );
 
     d3.select('#returnNarrative')
+
         .property(
             'hidden',
             state.mode === 'narrative'
         );
 
     d3.select('#modeHelp')
+
         .text(
             state.mode === 'narrative'
                 ? 'Opening this panel does not pause the story. Changing a control does.'
@@ -1459,6 +1511,12 @@ function updateControls() {
     d3.select('#relationshipSelect')
         .property('value', state.relationship);
 
+    d3.select('#yearSelect')
+        .property(
+            'value',
+            state.year ?? 'legacy'
+        );
+
 }
 
 /* =====================================================
@@ -1466,6 +1524,8 @@ function updateControls() {
 ===================================================== */
 
 function createControls() {
+
+    /* X AND Y AXES */
 
     for (const selector of [
         '#xSelect',
@@ -1560,6 +1620,47 @@ function createControls() {
             enterExplore();
 
             state.relationship = this.value;
+
+            updateChart();
+
+        });
+
+    /* =================================================
+       YEAR DROPDOWN
+    ================================================= */
+
+    const yearOptions = hasOrganisationYears
+        ? years
+        : ['legacy'];
+
+    d3.select('#yearSelect')
+
+        .selectAll('option')
+
+        .data(yearOptions)
+
+        .join('option')
+
+        .attr('value', d => d)
+
+        .text(d =>
+            d === 'legacy'
+                ? 'Not available'
+                : d
+        );
+
+    d3.select('#yearSelect')
+
+        .property(
+            'disabled',
+            !hasOrganisationYears
+        )
+
+        .on('change', function() {
+
+            enterExplore();
+
+            state.year = this.value;
 
             updateChart();
 
@@ -1674,7 +1775,9 @@ function createLegend() {
                 );
 
                 bubbleLayer
+
                     .selectAll('.bubble')
+
                     .attr(
                         'fill',
                         d => organisationColour(
@@ -1858,27 +1961,65 @@ function updateGeographyCount() {
 }
 
 /* =====================================================
+   YEAR FILTER
+
+   If the organisation CSV has no Year column,
+   all existing organisation records remain available.
+
+   Otherwise, only records matching the selected
+   year are included.
+===================================================== */
+
+function yearMatches(d) {
+
+    return !hasOrganisationYears ||
+        d.year === state.year;
+
+}
+
+/* =====================================================
    VISIBLE RELATIONSHIPS
+
+   If relationships.csv has a Year column,
+   relationships are filtered by selected year.
+
+   Otherwise, the existing relationship dataset
+   remains available across all years.
 ===================================================== */
 
 function getVisibleRelationships() {
 
-    if (state.relationship === 'None') {
-        return [];
-    }
+    const chosen =
 
-    if (state.relationship === 'All') {
-        return relationships;
-    }
+        state.relationship === 'None'
 
-    return relationships.filter(
-        d => d.type === state.relationship
+            ? []
+
+            : state.relationship === 'All'
+
+                ? relationships
+
+                : relationships.filter(
+                    d => d.type === state.relationship
+                );
+
+    return chosen.filter(d =>
+
+        !hasRelationshipYears ||
+
+        d.year === state.year
+
     );
 
 }
 
 /* =====================================================
    AXIS SCALES
+
+   Count scales use all organisations, regardless
+   of the selected year or visibility filters.
+
+   This keeps positions comparable across years.
 ===================================================== */
 
 function createAxisScale(field, range) {
@@ -1919,6 +2060,11 @@ function createAxisScale(field, range) {
 
 /* =====================================================
    BUBBLE SIZE
+
+   Always driven by Size.
+
+   The size scale uses all years to maintain
+   consistency between year selections.
 ===================================================== */
 
 function createRadiusScale() {
@@ -1967,6 +2113,8 @@ function bubbleRadius(d) {
 function updateChart(animate = true) {
 
     currentData = organisations.filter(d =>
+
+        yearMatches(d) &&
 
         Number.isFinite(d[state.x]) &&
 
@@ -2728,6 +2876,7 @@ function showOrganisation(event, d) {
             ${escapeHTML(d.organisationType)}
             |
             ${escapeHTML(d.geography)}
+            ${d.year ? ' | ' + escapeHTML(d.year) : ''}
         </div>
 
         ${tooltipRow(
@@ -2953,6 +3102,20 @@ function refreshHighlights() {
 
 /* =====================================================
    SCROLLYTELLING SCENES
+
+   A scene can optionally specify a year.
+
+   Example:
+
+   jsna: {
+       year: '2026',
+       x: 'PHI_Capacity',
+       y: 'Autonomy',
+       relationship: 'JSNA'
+   }
+
+   If no year is specified, the scene retains
+   the currently selected year.
 ===================================================== */
 
 const scenes = {
@@ -3084,6 +3247,23 @@ function applyScene(
                 scene.relationship;
 
         }
+
+    }
+
+    /* YEAR */
+
+    if (
+
+        scene.year !== undefined &&
+
+        years.includes(
+            String(scene.year)
+        )
+
+    ) {
+
+        state.year =
+            String(scene.year);
 
     }
 
@@ -3254,6 +3434,8 @@ function updateStatus() {
 
             `${currentData.length} organisations visible. ` +
 
+            `Year: ${state.year ?? 'not available'}. ` +
+
             `X: ${state.x}. ` +
 
             `Y: ${state.y}. ` +
@@ -3309,6 +3491,97 @@ Promise.all([
         d.type
 
     );
+
+    /* DETECT YEAR COLUMNS */
+
+    hasOrganisationYears =
+        organisationData.columns.includes('Year');
+
+    hasRelationshipYears =
+        relationshipData.columns.includes('Year');
+
+    /* EXTRACT YEARS */
+
+    years = [
+
+        ...new Set(
+
+            organisations
+
+                .map(d => d.year)
+
+                .filter(Boolean)
+
+        )
+
+    ].sort(d3.ascending);
+
+    /* VALIDATE YEAR DATA */
+
+    if (
+        hasOrganisationYears &&
+        years.length === 0
+    ) {
+
+        throw new Error(
+
+            'organisations.csv has a Year column ' +
+            'but no valid four-digit years.'
+
+        );
+
+    }
+
+    /* DEFAULT TO LATEST YEAR */
+
+    if (hasOrganisationYears) {
+
+        const missing = organisations.filter(
+            d => !d.year
+        );
+
+        if (missing.length) {
+
+            console.warn(
+
+                'Organisation rows without a valid Year will not be plotted:',
+
+                missing
+
+            );
+
+        }
+
+        state.year =
+            years[years.length - 1];
+
+    }
+
+    /* CHECK DUPLICATE ORGANISATION/YEAR RECORDS */
+
+    const duplicateKeys = d3.rollups(
+
+        organisations,
+
+        rows => rows.length,
+
+        d => `${d.id}|${d.year ?? 'legacy'}`
+
+    ).filter(
+        ([, count]) => count > 1
+    );
+
+    if (duplicateKeys.length) {
+
+        console.warn(
+
+            'Duplicate organisation ID/year records:',
+
+            duplicateKeys
+
+        );
+
+    }
 
     /* VALIDATE RELATIONSHIP IDS */
 
