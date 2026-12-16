@@ -1,11 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PHI Organisation Map</title>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
@@ -37,7 +34,7 @@ body {
     margin: 0;
     font: 16px/1.5 Arial, Helvetica, sans-serif;
     color: var(--text);
-    background: #ffffff;
+    background: white;
 }
 
 button,
@@ -63,13 +60,10 @@ summary:focus-visible,
     position: sticky;
     top: 0;
     z-index: 1000;
-
     background: #fff2cc;
     border-bottom: 3px solid #d4a017;
-
     text-align: center;
     padding: 12px 18px;
-
     font-size: 15px;
     font-weight: 700;
 }
@@ -97,13 +91,12 @@ header p {
 }
 
 /* =====================================================
-   EXPANDABLE EXPLORATION PANEL
+   EXPANDABLE OPTIONS PANEL
 ===================================================== */
 
 .options {
     max-width: 1200px;
     margin: 0 auto 20px;
-
     background: var(--panel);
     border: 1px solid var(--grid);
 }
@@ -149,7 +142,7 @@ header p {
 }
 
 /* =====================================================
-   AXIS, RELATIONSHIP AND YEAR CONTROLS
+   CONTROLS
 ===================================================== */
 
 .controls-grid {
@@ -172,7 +165,6 @@ header p {
     width: 100%;
     min-height: 44px;
     padding: 7px;
-
     border: 2px solid var(--secondary);
     background: white;
 }
@@ -191,7 +183,7 @@ header p {
 .filter-panel {
     border: 1px solid var(--grid);
     padding: 12px;
-    background: #ffffff;
+    background: white;
     min-width: 0;
 }
 
@@ -243,15 +235,11 @@ header p {
 .legend-colour {
     width: 18px;
     height: 18px;
-
     padding: 0;
-
     border: 1px solid var(--axis);
     border-radius: 0;
-
     cursor: pointer;
     background: none;
-
     appearance: none;
     -webkit-appearance: none;
 }
@@ -291,7 +279,6 @@ header p {
     max-width: 1450px;
     margin: auto;
     padding: 0 24px;
-
     display: grid;
 
     grid-template-columns:
@@ -340,9 +327,8 @@ header p {
     min-height: 80vh;
     display: flex;
     align-items: center;
-
     opacity: 0.32;
-    transition: opacity 250ms;
+    transition: opacity 0.25s;
 }
 
 .step.active {
@@ -352,10 +338,8 @@ header p {
 .step-content {
     width: 100%;
     padding: 24px;
-
     background: white;
     border-left: 6px solid transparent;
-
     box-shadow: 0 2px 14px #212b3224;
 }
 
@@ -415,7 +399,7 @@ header p {
 }
 
 /* =====================================================
-   RELATIONSHIP CONNECTORS
+   RELATIONSHIP LINKS
 ===================================================== */
 
 .relationship-link {
@@ -450,10 +434,8 @@ header p {
     fill: var(--text);
     font-size: 11px;
     font-weight: 700;
-
     text-anchor: middle;
     dominant-baseline: middle;
-
     pointer-events: none;
 
     paint-order: stroke;
@@ -470,7 +452,7 @@ header p {
     position: absolute;
     z-index: 20;
 
-    width: min(290px, calc(100% - 24px));
+    width: min(320px, calc(100% - 24px));
     max-height: 80vh;
     overflow: auto;
 
@@ -502,13 +484,32 @@ header p {
     display: flex;
     justify-content: space-between;
     gap: 14px;
-
     font-size: 13px;
     margin-top: 5px;
 }
 
 .tooltip-row span {
     color: var(--secondary);
+}
+
+/* =====================================================
+   COMMENT SECTION
+
+   NEW: Displays Comment from organisations.csv.
+===================================================== */
+
+.tooltip-comment {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--grid);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.tooltip-comment p {
+    margin: 5px 0 0;
+    color: var(--secondary);
+    white-space: pre-wrap;
 }
 
 /* =====================================================
@@ -614,8 +615,6 @@ header p {
 
     <div class="options-body">
 
-        <!-- MODE INDICATOR -->
-
         <div class="mode-row">
 
             <span
@@ -646,52 +645,32 @@ header p {
         <div class="controls-grid">
 
             <div class="control">
-
-                <label for="xSelect">
-                    X axis
-                </label>
-
+                <label for="xSelect">X axis</label>
                 <select id="xSelect"></select>
-
             </div>
 
             <div class="control">
-
-                <label for="ySelect">
-                    Y axis
-                </label>
-
+                <label for="ySelect">Y axis</label>
                 <select id="ySelect"></select>
-
             </div>
 
             <div class="control">
-
                 <label for="relationshipSelect">
                     Relationship type
                 </label>
-
                 <select id="relationshipSelect"></select>
-
             </div>
 
             <div class="control">
-
-                <label for="yearSelect">
-                    Year
-                </label>
-
+                <label for="yearSelect">Year</label>
                 <select id="yearSelect"></select>
-
             </div>
 
         </div>
 
-        <!-- FILTERS -->
+        <!-- ORGANISATION AND GEOGRAPHY FILTERS -->
 
         <div class="filter-grid">
-
-            <!-- ORGANISATION TYPE -->
 
             <section
                 class="filter-panel"
@@ -700,9 +679,7 @@ header p {
 
                 <div class="filter-header">
 
-                    <strong>
-                        Organisation type
-                    </strong>
+                    <strong>Organisation type</strong>
 
                     <div class="filter-actions">
 
@@ -741,7 +718,6 @@ header p {
 
                     <summary>
                         Geography
-
                         <span
                             class="filter-count"
                             id="geographyCount"
@@ -792,8 +768,6 @@ header p {
 
 <main class="scrolly">
 
-    <!-- STICKY CHART -->
-
     <div class="graphic-column">
 
         <div class="chart-shell">
@@ -819,16 +793,13 @@ header p {
 
     </div>
 
-    <!-- NARRATIVE -->
+    <!-- NARRATIVE STEPS -->
 
     <div class="steps">
 
         <!-- SCENE 1 -->
 
-        <section
-            class="step"
-            data-scene="capability"
-        >
+        <section class="step" data-scene="capability">
 
             <div class="step-content">
 
@@ -867,10 +838,7 @@ header p {
 
         <!-- SCENE 2 -->
 
-        <section
-            class="step"
-            data-scene="specialism"
-        >
+        <section class="step" data-scene="specialism">
 
             <div class="step-content">
 
@@ -910,10 +878,7 @@ header p {
 
         <!-- SCENE 3 -->
 
-        <section
-            class="step"
-            data-scene="autonomy"
-        >
+        <section class="step" data-scene="autonomy">
 
             <div class="step-content">
 
@@ -959,10 +924,7 @@ header p {
 
         <!-- SCENE 4 -->
 
-        <section
-            class="step"
-            data-scene="network"
-        >
+        <section class="step" data-scene="network">
 
             <div class="step-content">
 
@@ -1008,16 +970,11 @@ header p {
 
         <!-- SCENE 5 -->
 
-        <section
-            class="step"
-            data-scene="explore"
-        >
+        <section class="step" data-scene="explore">
 
             <div class="step-content">
 
-                <h2>
-                    Explore the system
-                </h2>
+                <h2>Explore the system</h2>
 
                 <p>
                     Open the options panel to change year, axes,
@@ -1373,17 +1330,22 @@ function formatValue(value) {
 
 /* =====================================================
    PARSE ORGANISATIONS
+
+   UPDATED TO MATCH YOUR ACTUAL CSV HEADERS.
+
+   Parent has been removed.
+   Comment has been added.
 ===================================================== */
 
 function parseOrganisation(d) {
 
     return {
 
-        id: normaliseID(d.ID),
+        id:
+            normaliseID(d.ID),
 
-        parent: normaliseID(d.Parent),
-
-        year: parseYear(d.Year),
+        year:
+            parseYear(d.Year),
 
         organisation:
             String(d.Organisation_name ?? '').trim(),
@@ -1393,6 +1355,9 @@ function parseOrganisation(d) {
 
         geography:
             String(d.Geography ?? '').trim(),
+
+        comment:
+            String(d.Comment ?? '').trim(),
 
         Size:
             toNumber(d.Size),
@@ -1625,9 +1590,7 @@ function createControls() {
 
         });
 
-    /* =================================================
-       YEAR DROPDOWN
-    ================================================= */
+    /* YEAR DROPDOWN */
 
     const yearOptions = hasOrganisationYears
         ? years
@@ -1962,12 +1925,6 @@ function updateGeographyCount() {
 
 /* =====================================================
    YEAR FILTER
-
-   If the organisation CSV has no Year column,
-   all existing organisation records remain available.
-
-   Otherwise, only records matching the selected
-   year are included.
 ===================================================== */
 
 function yearMatches(d) {
@@ -1979,12 +1936,6 @@ function yearMatches(d) {
 
 /* =====================================================
    VISIBLE RELATIONSHIPS
-
-   If relationships.csv has a Year column,
-   relationships are filtered by selected year.
-
-   Otherwise, the existing relationship dataset
-   remains available across all years.
 ===================================================== */
 
 function getVisibleRelationships() {
@@ -2015,11 +1966,6 @@ function getVisibleRelationships() {
 
 /* =====================================================
    AXIS SCALES
-
-   Count scales use all organisations, regardless
-   of the selected year or visibility filters.
-
-   This keeps positions comparable across years.
 ===================================================== */
 
 function createAxisScale(field, range) {
@@ -2060,11 +2006,6 @@ function createAxisScale(field, range) {
 
 /* =====================================================
    BUBBLE SIZE
-
-   Always driven by Size.
-
-   The size scale uses all years to maintain
-   consistency between year selections.
 ===================================================== */
 
 function createRadiusScale() {
@@ -2150,8 +2091,6 @@ function updateChart(animate = true) {
 
     radiusScale = createRadiusScale();
 
-    /* POSITIONS ARE KEYED BY ORGANISATION ID */
-
     positions = new Map(
 
         currentData.map(d => [
@@ -2209,8 +2148,6 @@ function updateAxes(duration) {
     const plotWidth =
         width - margin.left - margin.right;
 
-    /* X GRID */
-
     xGrid
 
         .attr(
@@ -2231,8 +2168,6 @@ function updateAxes(duration) {
                 .tickFormat('')
 
         );
-
-    /* Y GRID */
 
     yGrid
 
@@ -2255,8 +2190,6 @@ function updateAxes(duration) {
 
         );
 
-    /* X AXIS */
-
     xAxis
 
         .attr(
@@ -2270,8 +2203,6 @@ function updateAxes(duration) {
             d3.axisBottom(xScale).ticks(6)
         );
 
-    /* Y AXIS */
-
     yAxis
 
         .attr(
@@ -2284,8 +2215,6 @@ function updateAxes(duration) {
         .call(
             d3.axisLeft(yScale).ticks(6)
         );
-
-    /* AXIS TITLES */
 
     xTitle
 
@@ -2324,8 +2253,6 @@ function updateAxes(duration) {
             )?.label ?? state.y
 
         );
-
-    /* REFERENCE LINES */
 
     const xIsScore = axisMeasures.find(
         d => d.key === state.x
@@ -2429,8 +2356,6 @@ function createRelationshipPath(d) {
 
     const distance = Math.hypot(dx, dy);
 
-    /* IDENTICAL POSITIONS */
-
     if (distance < 0.001) {
 
         const radius =
@@ -2503,8 +2428,6 @@ function updateRelationships(duration) {
             positions.has(d.target)
 
         );
-
-    /* GROUP MULTIPLE RELATIONSHIPS */
 
     const groups = d3.group(
 
@@ -2858,6 +2781,8 @@ function tooltipRow(label, value) {
 
 /* =====================================================
    SHOW ORGANISATION TOOLTIP
+
+   UPDATED: Includes Comment field.
 ===================================================== */
 
 function showOrganisation(event, d) {
@@ -2865,6 +2790,30 @@ function showOrganisation(event, d) {
     state.selectedOrganisation = d.id;
 
     refreshHighlights();
+
+    /* COMMENT SECTION */
+
+    const commentHTML = d.comment
+
+        ? `
+
+            <div class="tooltip-comment">
+
+                <strong>
+                    Additional information
+                </strong>
+
+                <p>
+                    ${escapeHTML(d.comment)}
+                </p>
+
+            </div>
+
+        `
+
+        : '';
+
+    /* COMPLETE TOOLTIP */
 
     const html = `
 
@@ -2892,6 +2841,8 @@ function showOrganisation(event, d) {
             )
 
         ).join('')}
+
+        ${commentHTML}
 
     `;
 
@@ -3102,20 +3053,6 @@ function refreshHighlights() {
 
 /* =====================================================
    SCROLLYTELLING SCENES
-
-   A scene can optionally specify a year.
-
-   Example:
-
-   jsna: {
-       year: '2026',
-       x: 'PHI_Capacity',
-       y: 'Autonomy',
-       relationship: 'JSNA'
-   }
-
-   If no year is specified, the scene retains
-   the currently selected year.
 ===================================================== */
 
 const scenes = {
@@ -3187,8 +3124,6 @@ function applyScene(
         return;
     }
 
-    /* X AXIS */
-
     if (
 
         scene.x &&
@@ -3203,8 +3138,6 @@ function applyScene(
 
     }
 
-    /* Y AXIS */
-
     if (
 
         scene.y &&
@@ -3218,8 +3151,6 @@ function applyScene(
         state.y = scene.y;
 
     }
-
-    /* RELATIONSHIP */
 
     if (
 
@@ -3250,7 +3181,7 @@ function applyScene(
 
     }
 
-    /* YEAR */
+    /* OPTIONAL YEAR FOR NARRATIVE SCENES */
 
     if (
 
@@ -3279,10 +3210,6 @@ function applyScene(
 
 /* =====================================================
    SCROLL OBSERVER
-
-   Tracks the active scene even during exploration mode.
-
-   Only applies scene changes in narrative mode.
 ===================================================== */
 
 function createScrollObserver() {
@@ -3468,8 +3395,6 @@ Promise.all([
 
 .then(([organisationData, relationshipData]) => {
 
-    /* ORGANISATIONS */
-
     organisations = organisationData.filter(d =>
 
         d.id &&
@@ -3477,8 +3402,6 @@ Promise.all([
         d.organisation
 
     );
-
-    /* RELATIONSHIPS */
 
     relationships = relationshipData.filter(d =>
 
@@ -3515,8 +3438,6 @@ Promise.all([
         )
 
     ].sort(d3.ascending);
-
-    /* VALIDATE YEAR DATA */
 
     if (
         hasOrganisationYears &&
